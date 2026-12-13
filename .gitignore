@@ -1,0 +1,4 @@
+.env.local
+*.bak
+*.phase1-backup
+*.backup-audio

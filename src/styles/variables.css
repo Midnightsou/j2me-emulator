@@ -1,0 +1,30 @@
+:root {
+  --bg-primary: #0b0d12;
+  --bg-secondary: #121620;
+  --bg-card: #171c28;
+  --bg-card-hover: #1e2536;
+  --border-subtle: #262f42;
+  --border-strong: #37435e;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-primary: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-glow: rgba(59, 130, 246, 0.25);
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --phone-chassis: linear-gradient(165deg, #2b303c 0%, #181b22 55%, #111318 100%);
+  --phone-bezel: #090a0d;
+  --phone-trim: #4b5563;
+  --lcd-backlight: #14221b;
+  --lcd-text: #86efac;
+  --dpad-surface: #222631;
+  --dpad-pressed: #3b82f6;
+  --nav-height: 64px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}

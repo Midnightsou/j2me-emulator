@@ -1,0 +1,6 @@
+@media (max-width: 768px) {
+  .main-content { padding: 16px 14px 80px; }
+  .page-title { font-size: 1.4rem; }
+  .games-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .player-workspace { grid-template-columns: 1fr !important; }
+}

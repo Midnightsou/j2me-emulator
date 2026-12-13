@@ -1,0 +1,106 @@
+.phone-chassis--monochrome {
+  background: #09090b;
+  border: 2px solid #e4e4e7;
+  border-radius: 28px;
+  padding: 14px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72);
+  color: #f8fafc;
+}
+
+.phone-top-speaker-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.phone-earpiece {
+  width: 54px;
+  height: 5px;
+  border-radius: 999px;
+  background: #27272a;
+  border: 1px solid #52525b;
+}
+
+.phone-pad-pill {
+  position: absolute;
+  right: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #09090b;
+}
+
+.phone-screen-bezel {
+  background: #000;
+  border: 2px solid #d4d4d8;
+  border-radius: 10px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.phone-lcd-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px;
+  text-align: center;
+  font-family: monospace;
+}
+
+.lcd-sub {
+  font-size: 11px;
+  color: #a1a1aa;
+}
+
+.phone-controls-deck {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 12px;
+  gap: 8px;
+}
+
+.ps-top-pill-bar {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1.3fr 1fr;
+  gap: 6px;
+  padding: 0 6px;
+}
+
+.ps-pill-btn {
+  background: #141416;
+  color: #f8fafc;
+  border: 1.5px solid #e4e4e7;
+  border-radius: 999px;
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.08s ease, color 0.08s ease;
+}
+
+.ps-pill-btn:active,
+.ps-pill-btn--active {
+  background: #f8fafc;
+  color: #09090b;
+}

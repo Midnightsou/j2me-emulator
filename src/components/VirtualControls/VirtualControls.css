@@ -1,0 +1,212 @@
+.ps-controls-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 4px 8px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.ps-pad-deck {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px;
+  gap: 12px;
+}
+
+.ps-pad-deck--reversed {
+  flex-direction: row-reverse;
+}
+
+/* Recessed Analog Joypad Well */
+.ps-joypad-well {
+  position: relative;
+  width: 134px;
+  height: 134px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 45%, #18181b 0%, #09090b 82%);
+  border: 2px solid #e4e4e7;
+  box-shadow: inset 0 6px 16px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+}
+
+.ps-joypad-well:active {
+  cursor: grabbing;
+}
+
+.ps-joypad-inner-ring {
+  position: absolute;
+  width: 82px;
+  height: 82px;
+  border-radius: 999px;
+  border: 1px dashed #3f3f46;
+  pointer-events: none;
+}
+
+.ps-jp-mark {
+  position: absolute;
+  font-size: 9px;
+  color: #71717a;
+  pointer-events: none;
+}
+
+.ps-jp-n { top: 7px; }
+.ps-jp-s { bottom: 7px; }
+.ps-jp-w { left: 8px; }
+.ps-jp-e { right: 8px; }
+
+.ps-jp-diag {
+  position: absolute;
+  font-size: 9px;
+  font-weight: 700;
+  font-family: monospace;
+  color: #52525b;
+  pointer-events: none;
+}
+
+.ps-jp-nw { top: 20px; left: 22px; }
+.ps-jp-ne { top: 20px; right: 22px; }
+.ps-jp-sw { bottom: 20px; left: 22px; }
+.ps-jp-se { bottom: 20px; right: 22px; }
+
+.ps-jp-mark.on,
+.ps-jp-diag.on {
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+}
+
+/* Tactile Concave Analog Thumb Puck */
+.ps-joypad-puck {
+  position: relative;
+  z-index: 3;
+  width: 50px;
+  height: 50px;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #ffffff, #d4d4d8);
+  padding: 4px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 0.04s linear;
+}
+
+.ps-joypad-puck.is-moving {
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.65), 0 6px 14px rgba(0, 0, 0, 0.9);
+}
+
+.ps-joypad-cap {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #27272a, #09090b);
+  border: 1px solid #52525b;
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 800;
+  font-family: monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* PlayStation Diamond with Sub-Key Hints (△=#, □=*, ○=0, ✕=5) */
+.ps-diamond {
+  position: relative;
+  width: 136px;
+  height: 136px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  place-items: center;
+}
+
+.ps-face-btn {
+  width: 45px;
+  height: 45px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #1f1f23 0%, #09090b 100%);
+  color: #f8fafc;
+  border: 1.5px solid #f8fafc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  box-shadow: 0 3px 0 #000, inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: background 0.08s ease, color 0.08s ease, transform 0.06s ease;
+}
+
+.ps-face-btn:active {
+  background: #f8fafc;
+  color: #09090b;
+  transform: translateY(2px) scale(0.95);
+}
+
+.ps-symbol {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ps-subkey {
+  font-size: 9px;
+  font-weight: 700;
+  font-family: monospace;
+  opacity: 0.72;
+  margin-top: 1px;
+}
+
+.ps-face-top { grid-column: 2; grid-row: 1; }
+.ps-face-left { grid-column: 1; grid-row: 2; }
+.ps-face-right { grid-column: 3; grid-row: 2; }
+.ps-face-bottom { grid-column: 2; grid-row: 3; }
+
+/* T9 Keypad Drawer */
+.ps-t9-drawer {
+  width: 100%;
+  background: #09090b;
+  border: 1.5px solid #3f3f46;
+  border-radius: 14px;
+  padding: 8px;
+}
+
+.ps-t9-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.ps-t9-btn {
+  background: #141416;
+  color: #f8fafc;
+  border: 1px solid #52525b;
+  border-radius: 8px;
+  min-height: 36px;
+  padding: 5px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  line-height: 1.1;
+}
+
+.ps-t9-btn:active {
+  background: #f8fafc;
+  color: #09090b;
+}
+
+.ps-t9-digit { font-size: 14px; font-weight: 700; }
+.ps-t9-letters { font-size: 9px; letter-spacing: 0.08em; opacity: 0.72; }
