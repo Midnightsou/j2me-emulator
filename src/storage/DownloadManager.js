@@ -72,38 +72,34 @@ async function resolveCandidateUrls(game) {
     candidates.push(rawUrl);
   }
 
-  // Extract bare filename (e.g. assassins_creed_rev_241347.jar)
   const bareFile = rawUrl.split('/').pop()?.split('?')[0] || '';
 
   if (isSupabaseConfigured && supabase) {
-    // 1. Check live Supabase games table for exact jar_path by title or id
-    const { data: dbMatch } = await supabase
+    // 1. Safe parameterized lookup in Supabase 'games' table (handles apostrophes like "Assassin's Creed")
+    const { data: allRows } = await supabase
       .from('games')
-      .select('jar_path')
-      .or(`id.eq.${game.id},title.ilike.${game.title || ''}`)
-      .limit(1)
-      .maybeSingle();
+      .select('id, title, jar_path');
 
-    if (dbMatch?.jar_path) {
-      const cleanPath = dbMatch.jar_path.replace(/^\/+/, '');
-      const { data } = supabase.storage.from('j2me-jars').getPublicUrl(cleanPath);
-      if (data?.publicUrl) candidates.unshift(data.publicUrl);
+    if (Array.isArray(allRows)) {
+      const normalizedTitle = (game.title || '').toLowerCase().trim();
+      const match = allRows.find(
+        (r) =>
+          r.id === game.id ||
+          (r.title || '').toLowerCase().trim() === normalizedTitle
+      );
+
+      if (match?.jar_path) {
+        const cleanPath = match.jar_path.replace(/^\/+/, '');
+        const { data } = supabase.storage.from('j2me-jars').getPublicUrl(cleanPath);
+        if (data?.publicUrl) candidates.unshift(data.publicUrl);
+      }
     }
 
-    // 2. Try root and 'games/' subfolder inside j2me-jars
+    // 2. Fallback to bare filename in root of j2me-jars
     if (bareFile) {
-      for (const path of [bareFile, `games/${bareFile}`]) {
-        const { data } = supabase.storage.from('j2me-jars').getPublicUrl(path);
-        if (data?.publicUrl && !candidates.includes(data.publicUrl)) {
-          candidates.push(data.publicUrl);
-        }
-        const { data: signed } = await supabase.storage
-          .from('j2me-jars')
-          .createSignedUrl(path, 3600)
-          .catch(() => ({ data: null }));
-        if (signed?.signedUrl && !candidates.includes(signed.signedUrl)) {
-          candidates.push(signed.signedUrl);
-        }
+      const { data } = supabase.storage.from('j2me-jars').getPublicUrl(bareFile);
+      if (data?.publicUrl && !candidates.includes(data.publicUrl)) {
+        candidates.push(data.publicUrl);
       }
     }
   }
@@ -127,7 +123,7 @@ export async function downloadGameToLocal(game) {
   try {
     const candidateUrls = await resolveCandidateUrls(game);
     if (candidateUrls.length === 0) {
-      throw new Error('No storage URL found for this game');
+      throw new Error('No download URL found for this game');
     }
 
     let response = null;
@@ -145,7 +141,7 @@ export async function downloadGameToLocal(game) {
     }
 
     if (!response) {
-      throw new Error(`HTTP ${lastStatus || 400} from storage (check bucket public policy or jar_path)`);
+      throw new Error(`File not found in storage (HTTP ${lastStatus || 400})`);
     }
 
     const totalBytes = Number(response.headers.get('content-length')) || game.sizeBytes || 0;
