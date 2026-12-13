@@ -63,48 +63,32 @@ export function subscribeDownloads(callback) {
   return () => window.removeEventListener(DOWNLOAD_EVENT, callback);
 }
 
-async function resolveCandidateUrls(game) {
+async function resolveJarUrl(game) {
   const fallbackGame = CATALOGUE_GAMES.find((c) => c.id === game.id);
-  const rawUrl = game.jarUrl || fallbackGame?.jarUrl || '';
-  const candidates = [];
+  const directUrl = game.jarUrl || fallbackGame?.jarUrl || '';
 
-  if (rawUrl && /^https?:\/\//i.test(rawUrl)) {
-    candidates.push(rawUrl);
+  // Local /games/*.jar path or full URL already present
+  if (directUrl) {
+    return directUrl;
   }
 
-  const bareFile = rawUrl.split('/').pop()?.split('?')[0] || '';
-
+  // Cloud-only game without jarUrl -> look up jar_path in Supabase
   if (isSupabaseConfigured && supabase) {
-    // 1. Safe parameterized lookup in Supabase 'games' table (handles apostrophes like "Assassin's Creed")
-    const { data: allRows } = await supabase
-      .from('games')
-      .select('id, title, jar_path');
-
+    const { data: allRows } = await supabase.from('games').select('id, title, jar_path');
     if (Array.isArray(allRows)) {
-      const normalizedTitle = (game.title || '').toLowerCase().trim();
+      const normTitle = (game.title || '').toLowerCase().trim();
       const match = allRows.find(
-        (r) =>
-          r.id === game.id ||
-          (r.title || '').toLowerCase().trim() === normalizedTitle
+        (r) => r.id === game.id || (r.title || '').toLowerCase().trim() === normTitle
       );
-
       if (match?.jar_path) {
         const cleanPath = match.jar_path.replace(/^\/+/, '');
         const { data } = supabase.storage.from('j2me-jars').getPublicUrl(cleanPath);
-        if (data?.publicUrl) candidates.unshift(data.publicUrl);
-      }
-    }
-
-    // 2. Fallback to bare filename in root of j2me-jars
-    if (bareFile) {
-      const { data } = supabase.storage.from('j2me-jars').getPublicUrl(bareFile);
-      if (data?.publicUrl && !candidates.includes(data.publicUrl)) {
-        candidates.push(data.publicUrl);
+        if (data?.publicUrl) return data.publicUrl;
       }
     }
   }
 
-  return [...new Set(candidates)];
+  return '';
 }
 
 export async function downloadGameToLocal(game) {
@@ -117,31 +101,18 @@ export async function downloadGameToLocal(game) {
     return existing.jarBuffer;
   }
 
-  activeDownloads.set(game.id, { progress: 8, status: 'downloading' });
+  activeDownloads.set(game.id, { progress: 10, status: 'downloading' });
   emitChange();
 
   try {
-    const candidateUrls = await resolveCandidateUrls(game);
-    if (candidateUrls.length === 0) {
-      throw new Error('No download URL found for this game');
+    const resolvedUrl = await resolveJarUrl(game);
+    if (!resolvedUrl) {
+      throw new Error('No JAR file path found for this game');
     }
 
-    let response = null;
-    let workingUrl = '';
-    let lastStatus = 0;
-
-    for (const url of candidateUrls) {
-      const res = await fetch(url);
-      if (res.ok) {
-        response = res;
-        workingUrl = url;
-        break;
-      }
-      lastStatus = res.status;
-    }
-
-    if (!response) {
-      throw new Error(`File not found in storage (HTTP ${lastStatus || 400})`);
+    const response = await fetch(resolvedUrl);
+    if (!response.ok) {
+      throw new Error(`Unable to download game (${response.status})`);
     }
 
     const totalBytes = Number(response.headers.get('content-length')) || game.sizeBytes || 0;
@@ -158,8 +129,8 @@ export async function downloadGameToLocal(game) {
         chunks.push(value);
         received += value.byteLength;
         const pct = totalBytes > 0
-          ? Math.min(98, Math.max(12, Math.round((received / totalBytes) * 100)))
-          : 55;
+          ? Math.min(98, Math.max(15, Math.round((received / totalBytes) * 100)))
+          : 60;
         activeDownloads.set(game.id, { progress: pct, status: 'downloading' });
         emitChange();
       }
@@ -181,10 +152,10 @@ export async function downloadGameToLocal(game) {
 
     const header = new Uint8Array(jarBuffer.slice(0, 4));
     if (header[0] !== 0x50 || header[1] !== 0x4b) {
-      throw new Error('Invalid JAR file returned from server');
+      throw new Error('Invalid JAR archive returned');
     }
 
-    await persistJarToAppDatabase({ ...game, jarUrl: workingUrl }, jarBuffer);
+    await persistJarToAppDatabase({ ...game, jarUrl: resolvedUrl }, jarBuffer);
 
     activeDownloads.delete(game.id);
     cachedIdsCache.add(game.id);
