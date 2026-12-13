@@ -1,3 +1,4 @@
+import Account from '../pages/Account/Account.jsx';
 import { fetchCloudCatalogue } from '../storage/CloudSyncService.js';
 import React,{useCallback,useEffect,useState} from 'react';
 import {Route,Routes} from 'react-router-dom';
@@ -34,6 +35,7 @@ export default function App(){
   <Route path="/game/:id" element={<GameDetails localGames={[...localGames, ...cloudGames.filter((cg) => !localGames.some((lg) => lg.id === cg.id || (cg.sha256 && lg.sha256 === cg.sha256)))]} onRefreshGames={refreshGames} onToggleFavourite={handleToggleFavourite}/>}/>
   <Route path="/my-games" element={<MyGames localGames={[...localGames, ...cloudGames.filter((cg) => !localGames.some((lg) => lg.id === cg.id || (cg.sha256 && lg.sha256 === cg.sha256)))]} onRefreshGames={refreshGames} onToggleFavourite={handleToggleFavourite}/>}/>
   <Route path="/player/:id" element={<Player localGames={[...localGames, ...cloudGames.filter((cg) => !localGames.some((lg) => lg.id === cg.id || (cg.sha256 && lg.sha256 === cg.sha256)))]} settings={settings} onRefreshGames={refreshGames}/>}/>
-  <Route path="/settings" element={<Settings settings={settings} onUpdateSettings={handleUpdateSettings}/>}/>
+  <Route path="/account" element={<Account />} />
+          <Route path="/settings" element={<Settings settings={settings} onUpdateSettings={handleUpdateSettings}/>}/>
  </Routes></main></div>;
 }

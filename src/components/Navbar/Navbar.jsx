@@ -20,6 +20,7 @@ export default function Navbar() {
           <NavLink to="/my-games" className={({ isActive }) => `app-nav-link ${isActive ? 'is-active' : ''}`}>
             My Games
           </NavLink>
+          <NavLink to="/account" style={{ whiteSpace: "nowrap" }}>Cloud</NavLink>
           <NavLink to="/settings" className={({ isActive }) => `app-nav-link ${isActive ? 'is-active' : ''}`}>
             Settings
           </NavLink>

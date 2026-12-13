@@ -148,3 +148,88 @@ export async function pullGameSaveFromCloud(gameId) {
   if (error || !data?.rms_payload) return false;
   return importLocalRmsSnapshot(data.rms_payload);
 }
+
+export async function listUserCloudSaves() {
+  if (!isSupabaseConfigured || !supabase) return [];
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.user) return [];
+
+  const { data, error } = await supabase
+    .from('cloud_saves')
+    .select('id, game_id, game_title, updated_at')
+    .eq('user_id', session.user.id)
+    .order('updated_at', { ascending: false });
+
+  return error || !data ? [] : data;
+}
+
+export async function deleteCloudSave(saveId) {
+  if (!isSupabaseConfigured || !supabase || !saveId) return false;
+  const { error } = await supabase.from('cloud_saves').delete().eq('id', saveId);
+  return !error;
+}
+
+export async function backupUserJarToCloud(game, jarBuffer) {
+  if (!isSupabaseConfigured || !supabase || !game?.id || !jarBuffer) return { ok: false };
+  const user = await ensureCloudSession();
+  if (!user) return { ok: false, reason: 'auth-required' };
+
+  const storagePath = `${user.id}/${game.id}.jar`;
+  const { error: uploadErr } = await supabase.storage
+    .from('user-jars')
+    .upload(storagePath, jarBuffer, {
+      contentType: 'application/java-archive',
+      upsert: true,
+    });
+
+  if (uploadErr) return { ok: false, reason: uploadErr.message };
+
+  const { error: dbErr } = await supabase.from('user_jars').upsert({
+    id: game.id,
+    user_id: user.id,
+    title: game.title || game.id,
+    publisher: game.publisher || game.vendor || 'Custom J2ME',
+    resolution: game.resolution || '240x320',
+    storage_path: storagePath,
+    size_bytes: jarBuffer.byteLength,
+    sha256: game.sha256 || null,
+  });
+
+  return dbErr ? { ok: false, reason: dbErr.message } : { ok: true };
+}
+
+export async function fetchUserCloudJars() {
+  if (!isSupabaseConfigured || !supabase) return [];
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.user) return [];
+
+  const { data, error } = await supabase
+    .from('user_jars')
+    .select('*')
+    .eq('user_id', session.user.id)
+    .order('created_at', { ascending: false });
+
+  if (error || !data) return [];
+
+  const results = [];
+  for (const row of data) {
+    const { data: signed } = await supabase.storage
+      .from('user-jars')
+      .createSignedUrl(row.storage_path, 3600);
+
+    results.push({
+      id: row.id,
+      title: row.title,
+      publisher: row.publisher,
+      vendor: row.publisher,
+      resolution: row.resolution || '240x320',
+      nativeWidth: 240,
+      nativeHeight: 320,
+      jarUrl: signed?.signedUrl || '',
+      sizeBytes: row.size_bytes || 0,
+      sha256: row.sha256 || '',
+      isUserCloudJar: true,
+    });
+  }
+  return results;
+}

@@ -2,3 +2,5 @@
 *.bak
 *.phase1-backup
 *.backup-audio
+.vercel
+public/games/*.jar
