@@ -106,6 +106,7 @@ for (const file of jarFiles) {
     fileName: file,
     sha256,
     isBundled: true,
+    isNew: true,
   });
 }
 

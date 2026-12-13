@@ -1,3 +1,4 @@
+import NewGamesDrop from '../components/NewGamesDrop/NewGamesDrop.jsx';
 import NostalgiaIntro from '../components/NostalgiaIntro/NostalgiaIntro.jsx';
 import Support from '../pages/Support/Support.jsx';
 import Navbar from '../components/Navbar/Navbar.jsx';
@@ -16,6 +17,7 @@ import {DEFAULT_SETTINGS,SettingsStorage} from '../storage/SettingsStorage.js';
 import {scheduleStarterGamesSeed} from '../services/starterGamesSeeder.js';
 export default function App(){
   const [promoOpen, setPromoOpen] = useState(false);
+  const [newDropOpen, setNewDropOpen] = useState(false);
 
   const [cloudGames, setCloudGames] = React.useState([]);
 
@@ -33,7 +35,7 @@ export default function App(){
  const handleToggleFavourite=async id=>{await GameStorage.toggleFavourite(id);await refreshGames()};
  const handleUpdateSettings=async partial=>setSettings(await SettingsStorage.save(partial));
  return <div className="app-shell"><NostalgiaIntro forceOpen={promoOpen} onClose={() => setPromoOpen(false)} />
-      <Navbar onWatchPromo={() => setPromoOpen(true)}/><main className="main-content"><Routes>
+      <Navbar onWatchPromo={() => setPromoOpen(true)} onOpenNewGames={() => setNewDropOpen(true)}/><main className="main-content"><Routes>
   <Route path="/" element={<Home localGames={[...localGames, ...cloudGames.filter((cg) => !localGames.some((lg) => lg.id === cg.id || (cg.sha256 && lg.sha256 === cg.sha256)))]} onToggleFavourite={handleToggleFavourite}/>}/>
   <Route path="/explore" element={<Explore localGames={[...localGames, ...cloudGames.filter((cg) => !localGames.some((lg) => lg.id === cg.id || (cg.sha256 && lg.sha256 === cg.sha256)))]} onToggleFavourite={handleToggleFavourite}/>}/>
   <Route path="/game/:id" element={<GameDetails localGames={[...localGames, ...cloudGames.filter((cg) => !localGames.some((lg) => lg.id === cg.id || (cg.sha256 && lg.sha256 === cg.sha256)))]} onRefreshGames={refreshGames} onToggleFavourite={handleToggleFavourite}/>}/>

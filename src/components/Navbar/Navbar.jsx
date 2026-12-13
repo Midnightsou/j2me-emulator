@@ -11,7 +11,7 @@ const NAV_ITEMS = [
   { to: '/support', label: 'Buy Me a Malt (Optional)' },
 ];
 
-export default function Navbar({ onWatchPromo }) {
+export default function Navbar({ onWatchPromo, onOpenNewGames }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
 
@@ -60,6 +60,21 @@ export default function Navbar({ onWatchPromo }) {
                 <span aria-hidden="true">→</span>
               </NavLink>
             ))}
+
+            {onOpenNewGames && (
+              <button
+                type="button"
+                className="mono-drawer-link"
+                style={{ width: '100%', textAlign: 'left', cursor: 'pointer' }}
+                onClick={() => {
+                  setMenuOpen(false);
+                  onOpenNewGames();
+                }}
+              >
+                <span>New Games Added</span>
+                <span aria-hidden="true">NEW</span>
+              </button>
+            )}
 
             {onWatchPromo && (
               <button

@@ -1,0 +1,186 @@
+.newdrop-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  background: rgba(5, 5, 5, 0.88);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 16px;
+  animation: newDropFadeIn 240ms ease-out;
+}
+
+.newdrop-modal {
+  width: 100%;
+  max-width: 400px;
+  max-height: 84vh;
+  border-radius: 22px;
+  background: #0b0b0d;
+  border: 1.5px solid #3f3f46;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.94);
+  padding: 20px 18px;
+  color: #fafafa;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.newdrop-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.newdrop-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #050505;
+  background: #fafafa;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.newdrop-header h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #fafafa;
+}
+
+.newdrop-header p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #a1a1aa;
+}
+
+.newdrop-close {
+  border: 1px solid #27272a;
+  background: #141416;
+  color: #d4d4d8;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.newdrop-close:hover {
+  border-color: #fafafa;
+  color: #fafafa;
+}
+
+.newdrop-list {
+  display: grid;
+  gap: 10px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.newdrop-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #141416;
+  border: 1px solid #27272a;
+}
+
+.newdrop-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #050505;
+  border: 1px solid #3f3f46;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 900;
+  color: #fafafa;
+}
+
+.newdrop-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.newdrop-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.newdrop-meta h4 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #fafafa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.newdrop-meta span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: #a1a1aa;
+}
+
+.newdrop-play-btn {
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: none;
+  background: #fafafa;
+  color: #050505;
+  font-size: 11.5px;
+  font-weight: 900;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.newdrop-play-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.newdrop-footer {
+  display: flex;
+  gap: 10px;
+  padding-top: 2px;
+}
+
+.newdrop-btn-all {
+  flex: 1;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid #3f3f46;
+  background: #141416;
+  color: #fafafa;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.newdrop-btn-all:hover {
+  border-color: #fafafa;
+}
+
+@keyframes newDropFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
