@@ -1,0 +1,133 @@
+.enjoy-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(5, 5, 5, 0.86);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  animation: enjoyFadeIn 220ms ease-out;
+}
+
+.enjoy-card {
+  width: 100%;
+  max-width: 360px;
+  border-radius: 22px;
+  background: #0b0b0d;
+  border: 1.5px solid #3f3f46;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.92);
+  padding: 22px 20px;
+  color: #fafafa;
+  display: grid;
+  gap: 14px;
+  text-align: center;
+}
+
+.enjoy-badge {
+  justify-self: center;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+  border: 1px solid #27272a;
+  background: #141416;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.enjoy-card h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #fafafa;
+}
+
+.enjoy-card p {
+  margin: -4px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #a1a1aa;
+}
+
+.enjoy-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.enjoy-btn-primary {
+  flex: 1;
+  height: 42px;
+  border-radius: 999px;
+  border: none;
+  background: #fafafa;
+  color: #050505;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  padding: 0 16px;
+}
+
+.enjoy-btn-secondary {
+  flex: 1;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid #3f3f46;
+  background: #141416;
+  color: #fafafa;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0 16px;
+}
+
+.enjoy-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.enjoy-chip {
+  border: 1px solid #27272a;
+  background: #141416;
+  color: #d4d4d8;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.enjoy-chip.is-selected {
+  border-color: #fafafa;
+  background: #fafafa;
+  color: #050505;
+}
+
+.enjoy-textarea {
+  width: 100%;
+  min-height: 68px;
+  border-radius: 12px;
+  border: 1px solid #27272a;
+  background: #050505;
+  color: #fafafa;
+  font-size: 12px;
+  padding: 10px 12px;
+  resize: none;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.enjoy-textarea:focus {
+  border-color: #fafafa;
+}
+
+@keyframes enjoyFadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
