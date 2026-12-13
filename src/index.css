@@ -19,5 +19,5 @@ body {
 .game-cover-fallback,
 [class*="cover"] {
   background: linear-gradient(145deg, #18181b 0%, #09090b 100%) !important;
-  filter: grayscale(100%) contrast(1.08);
+  
 }

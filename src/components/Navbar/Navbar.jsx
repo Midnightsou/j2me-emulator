@@ -11,7 +11,7 @@ const NAV_ITEMS = [
   { to: '/support', label: 'Buy Me a Malt (Optional)' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ onWatchPromo }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
 
@@ -60,6 +60,21 @@ export default function Navbar() {
                 <span aria-hidden="true">→</span>
               </NavLink>
             ))}
+
+            {onWatchPromo && (
+              <button
+                type="button"
+                className="mono-drawer-link"
+                style={{ width: '100%', textAlign: 'left', cursor: 'pointer' }}
+                onClick={() => {
+                  setMenuOpen(false);
+                  onWatchPromo();
+                }}
+              >
+                <span>Watch Promo Reel</span>
+                <span aria-hidden="true">▶</span>
+              </button>
+            )}
           </nav>
         </>
       )}

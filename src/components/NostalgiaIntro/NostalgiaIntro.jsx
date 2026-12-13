@@ -5,7 +5,7 @@ const STORAGE_KEY = 'j2me_nostalgia_intro_seen_v1';
 
 export default function NostalgiaIntro({
   forceOpen = false,
-  videoSrc = '/promo/nostalgia-reel.mp4',
+  videoSrc = '/promo/nostalgia-reel.mp4?v=fullframe',
   onClose,
 }) {
   const [visible, setVisible] = useState(() => {
@@ -16,12 +16,31 @@ export default function NostalgiaIntro({
       return false;
     }
   });
-  const [muted, setMuted] = useState(true);
   const videoRef = useRef(null);
 
   useEffect(() => {
     if (forceOpen) setVisible(true);
   }, [forceOpen]);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!visible || !el) return undefined;
+
+    el.muted = false;
+    el.play().catch(() => {
+      // If browser autoplay policy requires a user gesture for audio, resume on first tap
+      const unlockAudio = () => {
+        if (videoRef.current) {
+          videoRef.current.muted = false;
+          videoRef.current.play().catch(() => {});
+        }
+        window.removeEventListener('pointerdown', unlockAudio);
+      };
+      window.addEventListener('pointerdown', unlockAudio, { once: true });
+    });
+
+    return undefined;
+  }, [visible]);
 
   if (!visible) return null;
 
@@ -31,13 +50,6 @@ export default function NostalgiaIntro({
     } catch {}
     setVisible(false);
     if (onClose) onClose();
-  }
-
-  function toggleAudio() {
-    const el = videoRef.current;
-    if (!el) return;
-    el.muted = !el.muted;
-    setMuted(el.muted);
   }
 
   return (
@@ -58,7 +70,6 @@ export default function NostalgiaIntro({
             src={videoSrc}
             autoPlay
             loop
-            muted={muted}
             playsInline
             preload="metadata"
           />
@@ -67,9 +78,6 @@ export default function NostalgiaIntro({
               <span className="promo-lcd-dot" />
               MIDP-2.0 LIVE REEL
             </span>
-            <button type="button" className="promo-sound-btn" onClick={toggleAudio}>
-              {muted ? 'Unmute' : 'Mute'}
-            </button>
           </div>
         </div>
 
