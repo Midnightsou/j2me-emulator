@@ -4,7 +4,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import './GameCard.css';
 export default function GameCard({ game, onToggleFavourite }) {
-  const accent = game.accentColor || '#3b82f6';
+  const accent = game.accentColor || '#e4e4e7';
   const initials = game.title.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
   return <article className="game-card">
     <Link to={`/game/${game.id}`} className="game-card-cover" style={{background:`linear-gradient(135deg, ${accent}33 0%, #111521 100%)`}}>

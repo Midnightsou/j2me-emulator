@@ -1,0 +1,23 @@
+
+/* Global Monochrome Vault Enforcement — Zero Deep Blue */
+:root {
+  --bg-primary: #050505;
+  --bg-surface: #0b0b0d;
+  --bg-elevated: #141416;
+  --border-subtle: #27272a;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --accent-primary: #fafafa;
+}
+
+body {
+  background-color: #050505 !important;
+  color: #fafafa !important;
+}
+
+.game-card-cover,
+.game-cover-fallback,
+[class*="cover"] {
+  background: linear-gradient(145deg, #18181b 0%, #09090b 100%) !important;
+  filter: grayscale(100%) contrast(1.08);
+}

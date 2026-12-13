@@ -1,3 +1,4 @@
+import NostalgiaIntro from '../components/NostalgiaIntro/NostalgiaIntro.jsx';
 import Support from '../pages/Support/Support.jsx';
 import Navbar from '../components/Navbar/Navbar.jsx';
 import Account from '../pages/Account/Account.jsx';
@@ -30,7 +31,8 @@ export default function App(){
  useEffect(()=>{refreshGames();SettingsStorage.load().then(setSettings);scheduleStarterGamesSeed(refreshGames)},[refreshGames]);
  const handleToggleFavourite=async id=>{await GameStorage.toggleFavourite(id);await refreshGames()};
  const handleUpdateSettings=async partial=>setSettings(await SettingsStorage.save(partial));
- return <div className="app-shell"><Navbar/><main className="main-content"><Routes>
+ return <div className="app-shell"><NostalgiaIntro />
+      <Navbar/><main className="main-content"><Routes>
   <Route path="/" element={<Home localGames={[...localGames, ...cloudGames.filter((cg) => !localGames.some((lg) => lg.id === cg.id || (cg.sha256 && lg.sha256 === cg.sha256)))]} onToggleFavourite={handleToggleFavourite}/>}/>
   <Route path="/explore" element={<Explore localGames={[...localGames, ...cloudGames.filter((cg) => !localGames.some((lg) => lg.id === cg.id || (cg.sha256 && lg.sha256 === cg.sha256)))]} onToggleFavourite={handleToggleFavourite}/>}/>
   <Route path="/game/:id" element={<GameDetails localGames={[...localGames, ...cloudGames.filter((cg) => !localGames.some((lg) => lg.id === cg.id || (cg.sha256 && lg.sha256 === cg.sha256)))]} onRefreshGames={refreshGames} onToggleFavourite={handleToggleFavourite}/>}/>

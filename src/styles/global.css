@@ -22,7 +22,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .btn-danger { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; }
 .btn-danger:hover { background: rgba(239, 68, 68, 0.25); }
 .badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: var(--bg-secondary); border: 1px solid var(--border-subtle); color: var(--text-secondary); }
-.badge-accent { background: rgba(59, 130, 246, 0.15); border-color: rgba(59, 130, 246, 0.4); color: #93c5fd; }
+.badge-accent { background: rgba(228, 228, 231, 0.15); border-color: rgba(228, 228, 231, 0.4); color: #93c5fd; }
 .badge-local { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: #6ee7b7; }
 .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
 .section-block { margin-bottom: 40px; }

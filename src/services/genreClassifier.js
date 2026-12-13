@@ -12,7 +12,7 @@ const GENRE_RULES = [
 ];
 
 const GENRE_ACCENTS = {
-  Racing: '#3b82f6',
+  Racing: '#e4e4e7',
   Action: '#ef4444',
   Puzzle: '#8b5cf6',
   Sports: '#22c55e',
@@ -32,5 +32,5 @@ export function classifyGameGenre({ title = '', fileName = '', description = '',
 }
 
 export function getGenreAccent(genre) {
-  return GENRE_ACCENTS[genre] || '#3b82f6';
+  return GENRE_ACCENTS[genre] || '#e4e4e7';
 }
