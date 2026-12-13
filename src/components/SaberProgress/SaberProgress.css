@@ -1,0 +1,110 @@
+.mono-saber-wrap {
+  width: 100%;
+  display: grid;
+  gap: 6px;
+  padding: 6px 0;
+}
+
+.mono-saber-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #f8fafc;
+  text-transform: uppercase;
+}
+
+.mono-saber {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #141416;
+  border: 1px solid #3f3f46;
+  padding: 0 4px;
+}
+
+/* Metallic monochrome hilt on the left */
+.mono-saber-hilt {
+  position: relative;
+  width: 54px;
+  height: 14px;
+  background: linear-gradient(180deg, #e4e4e7 0%, #71717a 100%);
+  border-radius: 5px 2px 2px 5px;
+  flex-shrink: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.7);
+}
+
+.mono-saber-hilt-tip {
+  width: 4px;
+  height: 14px;
+  background: #18181b;
+  margin-left: -4px;
+  border-radius: 5px 0 0 5px;
+}
+
+.mono-saber-grip {
+  width: 18px;
+  height: 8px;
+  background: repeating-linear-gradient(
+    180deg,
+    #18181b 0px,
+    #18181b 2px,
+    transparent 2px,
+    transparent 4px
+  );
+}
+
+.mono-saber-emitter {
+  width: 7px;
+  height: 16px;
+  background: #09090b;
+  border-left: 1px solid #a1a1aa;
+  margin-right: -4px;
+}
+
+/* Extending smooth white-hot monochrome laser blade */
+.mono-saber-track {
+  position: relative;
+  flex: 1;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  padding-right: 10px;
+}
+
+.mono-saber-blade {
+  position: relative;
+  height: 10px;
+  background: #ffffff;
+  border-radius: 0 999px 999px 0;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.95), 0 0 20px rgba(255, 255, 255, 0.55);
+  transition: width 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: monoSaberPulse 90ms linear infinite alternate;
+}
+
+.mono-saber-blade-core {
+  position: absolute;
+  inset: 2px 2px 2px 0;
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 0 999px 999px 0;
+}
+
+@keyframes monoSaberPulse {
+  from {
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.9), 0 0 16px rgba(255, 255, 255, 0.45);
+  }
+  to {
+    box-shadow: 0 0 12px rgba(255, 255, 255, 1), 0 0 24px rgba(255, 255, 255, 0.7);
+  }
+}

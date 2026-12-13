@@ -1,3 +1,4 @@
+import SaberProgress from '../../components/SaberProgress/SaberProgress.jsx';
 import React, { useEffect, useMemo, useState } from 'react';
 import { calculateAdaptiveViewport } from '../../emulator/DisplayManager.js';
 import VirtualControls from '../VirtualControls/VirtualControls.jsx';
@@ -21,6 +22,21 @@ export default function PhoneShell({
   onRelease,
   onExit,
 }) {
+
+  const [bootProgress, setBootProgress] = React.useState(12);
+
+  React.useEffect(() => {
+    if (runtimeStatus !== 'loading') {
+      if (runtimeStatus === 'running') setBootProgress(100);
+      return undefined;
+    }
+    setBootProgress(14);
+    const timer = setInterval(() => {
+      setBootProgress((prev) => (prev >= 92 ? 92 : prev + Math.max(2, Math.round((92 - prev) * 0.14))));
+    }, 180);
+    return () => clearInterval(timer);
+  }, [runtimeStatus]);
+
   const [viewportBounds, setViewportBounds] = useState(() => ({
     width: typeof window === 'undefined' ? 1280 : window.innerWidth,
     height: typeof window === 'undefined' ? 800 : window.innerHeight,
@@ -152,7 +168,7 @@ export default function PhoneShell({
               </span>
               <span className="lcd-sub">
                 {runtimeStatus === 'loading'
-                  ? 'LOADING GAME...'
+                  ? 'BOOTING VM...'
                   : runtimeStatus === 'error'
                     ? 'RUNTIME ERROR'
                     : 'SELECT A GAME TO PLAY'}

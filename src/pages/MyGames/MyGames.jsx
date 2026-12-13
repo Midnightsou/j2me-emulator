@@ -1,19 +1,201 @@
-import React,{useRef,useState} from 'react';
-import {GameStorage} from '../../storage/GameStorage.js';
-import GameCard from '../../components/GameCard/GameCard.jsx';
-export default function MyGames({localGames,onRefreshGames,onToggleFavourite}) {
- const fileInputRef=useRef(null),[filter,setFilter]=useState('all'),[isDragging,setIsDragging]=useState(false),[statusMessage,setStatusMessage]=useState(null);
- const handleFiles=async fileList=>{
-  const files=Array.from(fileList||[]),jarFile=files.find(f=>f.name.toLowerCase().endsWith('.jar')),jadFile=files.find(f=>f.name.toLowerCase().endsWith('.jad'))||null;
-  if(!jarFile){setStatusMessage({type:'error',text:'Please select a valid .jar MIDlet file.'});return}
-  try{const{record,isDuplicate}=await GameStorage.importGameFiles(jarFile,jadFile);await onRefreshGames();setStatusMessage({type:'success',text:isDuplicate?`Updated existing game "${record.title}" (${record.resolution}) in IndexedDB.`:`Imported "${record.title}" (${record.resolution}) into My Games.`})}
-  catch(err){setStatusMessage({type:'error',text:err.message})}
- };
- const displayedGames=filter==='favourites'?localGames.filter(g=>g.isFavourite):localGames;
- return <div><div className="page-header"><div><h1 className="page-title">My Games</h1><p className="page-subtitle">Stored locally in IndexedDB for offline play. Drag & drop .JAR (and optional .JAD) files.</p></div><button type="button" className="btn btn-primary" onClick={()=>fileInputRef.current?.click()}>+ Import .JAR File</button><input ref={fileInputRef} type="file" accept=".jar,.jad" multiple hidden onChange={e=>handleFiles(e.target.files)}/></div>
- <div onDragOver={e=>{e.preventDefault();setIsDragging(true)}} onDragLeave={()=>setIsDragging(false)} onDrop={e=>{e.preventDefault();setIsDragging(false);handleFiles(e.dataTransfer.files)}} onClick={()=>fileInputRef.current?.click()} style={{border:`2px dashed ${isDragging?'var(--accent-primary)':'var(--border-strong)'}`,background:isDragging?'rgba(59,130,246,.08)':'var(--bg-secondary)',borderRadius:'var(--radius-md)',padding:'26px',textAlign:'center',cursor:'pointer',marginBottom:'24px'}}><strong>Drop a .JAR file here</strong><p style={{color:'var(--text-secondary)',fontSize:'0.88rem',marginTop:'4px'}}>Extracts MIDlet manifest metadata, resolution, and SHA-256 fingerprint automatically.</p></div>
- {statusMessage&&<div style={{padding:'12px 16px',borderRadius:'var(--radius-sm)',marginBottom:'20px',background:statusMessage.type==='error'?'rgba(239,68,68,.14)':'rgba(16,185,129,.14)',border:`1px solid ${statusMessage.type==='error'?'rgba(239,68,68,.4)':'rgba(16,185,129,.4)'}`}}>{statusMessage.text}</div>}
- <div className="category-pills" style={{marginBottom:'20px'}}><button type="button" className="category-pill" onClick={()=>setFilter('all')} style={filter==='all'?{background:'var(--accent-primary)',borderColor:'var(--accent-primary)',color:'#fff'}:undefined}>All Imported ({localGames.length})</button><button type="button" className="category-pill" onClick={()=>setFilter('favourites')} style={filter==='favourites'?{background:'var(--accent-primary)',borderColor:'var(--accent-primary)',color:'#fff'}:undefined}>Favourites ({localGames.filter(g=>g.isFavourite).length})</button></div>
- {displayedGames.length===0?<p style={{color:'var(--text-secondary)'}}>No games in this view yet. Import a .JAR file above to get started.</p>:<div className="games-grid">{displayedGames.map(g=><GameCard key={g.id} game={g} onToggleFavourite={onToggleFavourite}/>)}</div>}
- </div>;
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { CATALOGUE_GAMES } from '../../catalogue/games.js';
+import {
+  getFavoriteIds,
+  subscribeFavorites,
+  toggleFavoriteGame,
+} from '../../storage/FavoritesStorage.js';
+
+export default function MyGames({ localGames = [] }) {
+  const [favoriteIds, setFavoriteIds] = useState(() => getFavoriteIds());
+
+  useEffect(() => subscribeFavorites(setFavoriteIds), []);
+
+  const allPlayable = useMemo(() => {
+    const map = new Map();
+    [...CATALOGUE_GAMES, ...localGames].forEach((g) => {
+      if (g && (g.jarUrl || g.isLocal || g.isCloud)) {
+        map.set(g.id, g);
+      }
+    });
+    return Array.from(map.values());
+  }, [localGames]);
+
+  const favouritedGames = useMemo(
+    () => allPlayable.filter((g) => favoriteIds.includes(g.id)),
+    [allPlayable, favoriteIds]
+  );
+
+  return (
+    <div style={{ maxWidth: '960px', margin: '0 auto', display: 'grid', gap: '20px' }}>
+      <div
+        style={{
+          background: '#09090b',
+          color: '#f8fafc',
+          border: '1px solid #27272a',
+          borderRadius: '16px',
+          padding: '22px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '12px',
+        }}
+      >
+        <div>
+          <h1 className="page-title" style={{ color: '#f8fafc' }}>
+            Favourited Games ({favouritedGames.length})
+          </h1>
+          <p style={{ color: '#a1a1aa', fontSize: '13px', marginTop: '4px' }}>
+            Tap the heart icon on any game in Explore or Home to bookmark it here for quick access.
+          </p>
+        </div>
+        <Link
+          to="/explore"
+          style={{
+            background: '#f8fafc',
+            color: '#09090b',
+            textDecoration: 'none',
+            fontWeight: 700,
+            fontSize: '13px',
+            padding: '10px 18px',
+            borderRadius: '999px',
+          }}
+        >
+          Explore Games
+        </Link>
+      </div>
+
+      {favouritedGames.length === 0 ? (
+        <div
+          style={{
+            background: '#09090b',
+            color: '#a1a1aa',
+            border: '1px solid #27272a',
+            borderRadius: '16px',
+            padding: '28px',
+            textAlign: 'center',
+            fontSize: '14px',
+          }}
+        >
+          No favourited games yet. Open <strong style={{ color: '#f8fafc' }}>Explore</strong> and tap{' '}
+          <strong style={{ color: '#f8fafc' }}>♡</strong> on any title you love.
+        </div>
+      ) : (
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))',
+            gap: '16px',
+          }}
+        >
+          {favouritedGames.map((game) => (
+            <div
+              key={game.id}
+              style={{
+                background: '#09090b',
+                color: '#f8fafc',
+                border: '1px solid #27272a',
+                borderRadius: '14px',
+                padding: '16px',
+                display: 'grid',
+                gap: '12px',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+                  {game.coverImage || game.icon ? (
+                    <img
+                      src={game.coverImage || game.icon}
+                      alt={game.title}
+                      style={{
+                        width: '44px',
+                        height: '44px',
+                        borderRadius: '10px',
+                        objectFit: 'cover',
+                        imageRendering: 'pixelated',
+                        flexShrink: 0,
+                      }}
+                    />
+                  ) : (
+                    <div
+                      style={{
+                        width: '44px',
+                        height: '44px',
+                        borderRadius: '10px',
+                        background: '#18181b',
+                        border: '1px solid #3f3f46',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontWeight: 800,
+                        fontSize: '12px',
+                        flexShrink: 0,
+                      }}
+                    >
+                      J2ME
+                    </div>
+                  )}
+                  <div style={{ minWidth: 0 }}>
+                    <strong
+                      style={{
+                        display: 'block',
+                        fontSize: '14px',
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                      }}
+                    >
+                      {game.title}
+                    </strong>
+                    <span style={{ fontSize: '12px', color: '#a1a1aa' }}>
+                      {game.publisher || game.vendor || 'Gameloft'}
+                    </span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  title="Remove from Favourites"
+                  aria-label="Remove from Favourites"
+                  onClick={() => toggleFavoriteGame(game.id)}
+                  style={{
+                    background: '#f8fafc',
+                    color: '#09090b',
+                    border: 'none',
+                    borderRadius: '999px',
+                    width: '32px',
+                    height: '32px',
+                    fontSize: '15px',
+                    fontWeight: 800,
+                    cursor: 'pointer',
+                    flexShrink: 0,
+                  }}
+                >
+                  ♥
+                </button>
+              </div>
+
+              <Link
+                to={`/player/${game.id}`}
+                style={{
+                  background: '#f8fafc',
+                  color: '#09090b',
+                  textDecoration: 'none',
+                  textAlign: 'center',
+                  fontWeight: 700,
+                  fontSize: '13px',
+                  padding: '9px 14px',
+                  borderRadius: '999px',
+                }}
+              >
+                Play Now
+              </Link>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 }

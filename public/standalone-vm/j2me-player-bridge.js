@@ -4,6 +4,7 @@
   var PLAYER_SOURCE = 'j2me-player';
   var VM_SOURCE = 'j2me-standalone';
   var targetOrigin = window.location.origin;
+  var readySent = false;
 
   var telemetry = {
     stage: 'initializing',
@@ -36,15 +37,22 @@
     sendToPlayer('vm-diagnostic', { entry: entry, telemetry: telemetry });
   }
 
+  // Safely unlock Web Audio on mobile touch without crashing suspended AudioContexts
   function unlockAudioContexts() {
-    document.querySelectorAll('audio, video').forEach(function (el) {
-      el.play().catch(function () {});
-    });
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx && window.__j2meAudioCtx && window.__j2meAudioCtx.state === 'suspended') {
+        window.__j2meAudioCtx.resume().catch(function () {});
+      }
+      document.querySelectorAll('audio, video').forEach(function (el) {
+        el.play().catch(function () {});
+      });
+    } catch (e) {}
   }
-  window.addEventListener('pointerdown', unlockAudioContexts, { once: true });
+  window.addEventListener('touchstart', unlockAudioContexts, { passive: true, once: true });
+  window.addEventListener('pointerdown', unlockAudioContexts, { passive: true, once: true });
   window.addEventListener('keydown', unlockAudioContexts, { once: true });
 
-  // Map MIDP keyCodes to DOM KeyboardEvent key/code fallbacks for main-all.js
   var MIDP_TO_DOM = {
     '-1': { key: 'ArrowUp', code: 'ArrowUp', domCode: 38 },
     '-2': { key: 'ArrowDown', code: 'ArrowDown', domCode: 40 },
@@ -74,7 +82,6 @@
       try { c.focus(); } catch (e) {}
     }
 
-    // 1. Direct MIDP native bridge if exposed on window
     if (typeof MIDP !== 'undefined') {
       try {
         if (phase === 'down' && typeof MIDP.sendKeyPress === 'function') {
@@ -87,7 +94,6 @@
       }
     }
 
-    // 2. Fallback DOM KeyboardEvent for j2me-web's built-in key listener
     var domInfo = MIDP_TO_DOM[String(keyCode)];
     if (domInfo) {
       var evType = phase === 'down' ? 'keydown' : 'keyup';
@@ -144,27 +150,62 @@
     }
   });
 
-  if (typeof ScreenSetup !== 'undefined' && typeof ScreenSetup.started === 'function') {
-    var originalStarted = ScreenSetup.started;
-    ScreenSetup.started = function () {
-      var result = originalStarted.apply(this, arguments);
-      var canvasEl = document.getElementById('canvas');
-      var w = canvasEl && canvasEl.width ? canvasEl.width : 240;
-      var h = canvasEl && canvasEl.height ? canvasEl.height : 320;
-      var mf = (typeof MIDP !== 'undefined' && MIDP.manifest) ? MIDP.manifest : {};
+  function notifyVmReady(sourceReason) {
+    if (readySent) return;
+    var canvasEl = document.getElementById('canvas');
+    var w = canvasEl && canvasEl.width ? canvasEl.width : 240;
+    var h = canvasEl && canvasEl.height ? canvasEl.height : 320;
+    var mf = (typeof MIDP !== 'undefined' && MIDP.manifest) ? MIDP.manifest : {};
 
-      telemetry.stage = 'running';
-      telemetry.manifest = mf;
-      telemetry.display = { width: w, height: h };
+    readySent = true;
+    telemetry.stage = 'running';
+    telemetry.manifest = mf;
+    telemetry.display = { width: w, height: h };
 
-      sendToPlayer('vm-ready', { width: w, height: h, manifest: mf, telemetry: telemetry });
-      return result;
-    };
+    pushLog('startup', 'info', 'MIDlet ready (' + sourceReason + ' · ' + w + '×' + h + ')');
+    sendToPlayer('vm-ready', { width: w, height: h, manifest: mf, telemetry: telemetry });
   }
+
+  // 1. Hook ScreenSetup.started() if it hasn't fired yet
+  if (typeof ScreenSetup !== 'undefined') {
+    if (ScreenSetup.running) {
+      notifyVmReady('ScreenSetup.running');
+    }
+    if (typeof ScreenSetup.started === 'function') {
+      var originalStarted = ScreenSetup.started;
+      ScreenSetup.started = function () {
+        var result = originalStarted.apply(this, arguments);
+        notifyVmReady('ScreenSetup.started');
+        return result;
+      };
+    }
+  }
+
+  // 2. Mobile safety fallback: poll ScreenSetup.running & MIDP.manifest so mobile never stays stuck on LOADING GAME
+  var bootPoll = setInterval(function () {
+    if (readySent) {
+      clearInterval(bootPoll);
+      return;
+    }
+    var hasManifest = typeof MIDP !== 'undefined' && MIDP.manifest && Object.keys(MIDP.manifest).length > 0;
+    var isRunning = typeof ScreenSetup !== 'undefined' && ScreenSetup.running;
+    if (isRunning || hasManifest) {
+      notifyVmReady(isRunning ? 'poll-running' : 'poll-manifest');
+      clearInterval(bootPoll);
+    }
+  }, 300);
+
+  window.addEventListener('unhandledrejection', function (event) {
+    var msg = event.reason && event.reason.message ? event.reason.message : String(event.reason || '');
+    if (/audio|decode|EncodingError|NotAllowedError|MIDP/i.test(msg)) {
+      event.preventDefault();
+      pushLog('audio', 'warn', 'Non-fatal mobile audio skipped: ' + msg);
+    }
+  });
 
   var style = document.createElement('style');
   style.textContent = `
-    html, body { width: 100% !important; height: 100% !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; background: #000 !important; }
+    html, body { width: 100% !important; height: 100% !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; background: #000 !important; touch-action: manipulation; }
     #keypad, #panel, #editor-layer { display: none !important; }
     #display-container, #display { position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important; display: flex !important; align-items: center !important; justify-content: center !important; background: #000 !important; }
     #canvas { width: 100% !important; height: 100% !important; object-fit: contain !important; display: block !important; image-rendering: pixelated; }

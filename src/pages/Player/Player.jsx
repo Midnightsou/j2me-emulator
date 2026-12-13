@@ -1,4 +1,3 @@
-import { fetchCloudCatalogue } from '../../storage/CloudSyncService.js';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
@@ -13,19 +12,9 @@ import { pullGameSaveFromCloud, pushGameSaveToCloud } from '../../storage/CloudS
 import { isSupabaseConfigured } from '../../lib/supabase.js';
 
 import PhoneShell from '../../components/Phone/PhoneShell.jsx';
+import FavoriteButton from '../../components/FavoriteButton/FavoriteButton.jsx';
 
 export default function Player({ localGames = [], settings, onRefreshGames }) {
-
-  const [cloudGames, setCloudGames] = React.useState([]);
-
-  React.useEffect(() => {
-    let active = true;
-    fetchCloudCatalogue().then((rows) => {
-      if (active && Array.isArray(rows)) setCloudGames(rows);
-    });
-    return () => { active = false; };
-  }, []);
-
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -98,7 +87,7 @@ export default function Player({ localGames = [], settings, onRefreshGames }) {
 
   const handleExit = useCallback(async () => {
     inputRef.current?.releaseAll();
-    await syncCloudNow();
+    void syncCloudNow();
     navigate(-1);
   }, [navigate, syncCloudNow]);
 
@@ -109,7 +98,7 @@ export default function Player({ localGames = [], settings, onRefreshGames }) {
     enabled: Boolean(gameId),
   });
 
-  // Load JAR (IndexedDB -> silent cloud/bundled fetch) & restore cloud RMS save before boot
+  // Fast-path boot: load from IndexedDB or fetch cloud/bundled JAR immediately without network bottlenecks
   useEffect(() => {
     let cancelled = false;
 
@@ -121,15 +110,9 @@ export default function Player({ localGames = [], settings, onRefreshGames }) {
     setCloudSyncStatus('');
     setDisplayConfig(detectInitialDisplayConfig({ game }));
 
-    if (!game) {
+    if (!game || (!game.isLocal && !game.jarUrl)) {
       setRuntimeStatus('error');
-      setErrorMessage('This game could not be found in your library.');
-      return undefined;
-    }
-
-    if (!game.isLocal && !game.jarUrl) {
-      setRuntimeStatus('error');
-      setErrorMessage('This game has no cloud or bundled JAR yet. Import a local JAR in My Games.');
+      setErrorMessage('This game is currently unavailable.');
       return undefined;
     }
 
@@ -139,30 +122,33 @@ export default function Player({ localGames = [], settings, onRefreshGames }) {
       try {
         let jarBuffer = null;
 
-        // 1. Check IndexedDB binary cache first
+        // 1. Instant IndexedDB check
         const existingBinary = await GameStorage.getBinary(game.id).catch(() => null);
         if (existingBinary?.jarBuffer) {
           jarBuffer = existingBinary.jarBuffer;
         } else if (game.jarUrl) {
-          // 2. Silently fetch from Supabase Storage / bundled /games/ & cache offline
           const response = await fetch(game.jarUrl);
           if (!response.ok) {
             throw new Error(`Unable to fetch game package (${response.status}).`);
           }
           jarBuffer = await response.arrayBuffer();
 
+          // Cache in IndexedDB asynchronously so it never slows down boot
           if (typeof GameStorage.saveGame === 'function') {
-            await GameStorage.saveGame({ ...game, isLocal: true }, jarBuffer).catch(() => {});
+            void GameStorage.saveGame({ ...game, isLocal: true }, jarBuffer).catch(() => {});
           }
         }
 
         if (!jarBuffer) {
-          throw new Error('The JAR binary is missing. Import the game again.');
+          throw new Error('Game package could not be loaded.');
         }
 
-        // 3. Pull cloud RMS save into IndexedDB before starting VM
+        // 2. Cap cloud save pull at 1.2s so slow mobile/cloud connections never delay boot
         if (isSupabaseConfigured) {
-          const restored = await pullGameSaveFromCloud(game.id).catch(() => false);
+          const restored = await Promise.race([
+            pullGameSaveFromCloud(game.id).catch(() => false),
+            new Promise((resolve) => setTimeout(() => resolve(false), 1200)),
+          ]);
           if (!cancelled && restored) {
             setCloudSyncStatus('Cloud save restored');
           }
@@ -176,15 +162,14 @@ export default function Player({ localGames = [], settings, onRefreshGames }) {
         }
         setIframeSrc(installed.url);
 
-        try {
-          await GameStorage.markPlayed(game.id);
-          await refreshGamesRef.current?.();
-        } catch {}
+        void GameStorage.markPlayed(game.id)
+          .then(() => refreshGamesRef.current?.())
+          .catch(() => {});
       } catch (error) {
         if (cancelled) return;
         setRuntimeStatus('error');
         setErrorMessage(
-          error instanceof Error ? error.message : 'Unable to prepare this JAR for the emulator.'
+          error instanceof Error ? error.message : 'Unable to start this game.'
         );
       }
     }
@@ -411,9 +396,12 @@ export default function Player({ localGames = [], settings, onRefreshGames }) {
             CLASSIC J2ME · {connectedPad ? 'GAMEPAD ACTIVE' : 'TOUCH / KEYBOARD'}
           </span>
 
-          <h1 className="page-title" style={{ color: '#f8fafc' }}>
-            {game ? game.title : 'Virtual Phone Ready'}
-          </h1>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
+            <h1 className="page-title" style={{ color: '#f8fafc', margin: 0 }}>
+              {game ? game.title : 'Virtual Phone Ready'}
+            </h1>
+            {game && <FavoriteButton gameId={game.id} showLabel />}
+          </div>
 
           <p className="page-subtitle" style={{ color: '#a1a1aa' }}>
             {game
@@ -439,7 +427,7 @@ export default function Player({ localGames = [], settings, onRefreshGames }) {
             <div style={{ fontSize: '12px' }}>
               <strong style={{ display: 'block', color: '#f8fafc' }}>Supabase Cloud Save (RMS)</strong>
               <span style={{ color: '#a1a1aa' }}>
-                {cloudSyncStatus || (isSupabaseConfigured ? 'Auto-syncs on Pause & Exit' : 'Add Supabase keys in .env.local')}
+                {cloudSyncStatus || (isSupabaseConfigured ? 'Auto-syncs on Pause & Exit' : 'Cloud save offline')}
               </span>
             </div>
             <button
@@ -545,13 +533,10 @@ export default function Player({ localGames = [], settings, onRefreshGames }) {
           )}
         </div>
 
-        {!game?.isLocal && !game?.jarUrl && (
-          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+        {!game && (
+          <div>
             <Link to="/explore" className="btn btn-primary">
-              Browse Cloud Catalogue
-            </Link>
-            <Link to="/my-games" className="btn btn-secondary">
-              Import Custom .JAR
+              Browse Game Catalogue
             </Link>
           </div>
         )}

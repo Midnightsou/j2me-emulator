@@ -1,8 +1,9 @@
+import Support from '../pages/Support/Support.jsx';
+import Navbar from '../components/Navbar/Navbar.jsx';
 import Account from '../pages/Account/Account.jsx';
 import { fetchCloudCatalogue } from '../storage/CloudSyncService.js';
 import React,{useCallback,useEffect,useState} from 'react';
 import {Route,Routes} from 'react-router-dom';
-import Navbar from '../components/Navbar/Navbar.jsx';
 import Home from '../pages/Home/Home.jsx';
 import Explore from '../pages/Explore/Explore.jsx';
 import GameDetails from '../pages/GameDetails/GameDetails.jsx';
@@ -33,9 +34,11 @@ export default function App(){
   <Route path="/" element={<Home localGames={[...localGames, ...cloudGames.filter((cg) => !localGames.some((lg) => lg.id === cg.id || (cg.sha256 && lg.sha256 === cg.sha256)))]} onToggleFavourite={handleToggleFavourite}/>}/>
   <Route path="/explore" element={<Explore localGames={[...localGames, ...cloudGames.filter((cg) => !localGames.some((lg) => lg.id === cg.id || (cg.sha256 && lg.sha256 === cg.sha256)))]} onToggleFavourite={handleToggleFavourite}/>}/>
   <Route path="/game/:id" element={<GameDetails localGames={[...localGames, ...cloudGames.filter((cg) => !localGames.some((lg) => lg.id === cg.id || (cg.sha256 && lg.sha256 === cg.sha256)))]} onRefreshGames={refreshGames} onToggleFavourite={handleToggleFavourite}/>}/>
-  <Route path="/my-games" element={<MyGames localGames={[...localGames, ...cloudGames.filter((cg) => !localGames.some((lg) => lg.id === cg.id || (cg.sha256 && lg.sha256 === cg.sha256)))]} onRefreshGames={refreshGames} onToggleFavourite={handleToggleFavourite}/>}/>
+  <Route path="/favorites" element={<MyGames localGames={localGames} />} />
+          <Route path="/my-games" element={<MyGames localGames={[...localGames, ...cloudGames.filter((cg) => !localGames.some((lg) => lg.id === cg.id || (cg.sha256 && lg.sha256 === cg.sha256)))]} onRefreshGames={refreshGames} onToggleFavourite={handleToggleFavourite}/>}/>
   <Route path="/player/:id" element={<Player localGames={[...localGames, ...cloudGames.filter((cg) => !localGames.some((lg) => lg.id === cg.id || (cg.sha256 && lg.sha256 === cg.sha256)))]} settings={settings} onRefreshGames={refreshGames}/>}/>
   <Route path="/account" element={<Account />} />
+          <Route path="/support" element={<Support />} />
           <Route path="/settings" element={<Settings settings={settings} onUpdateSettings={handleUpdateSettings}/>}/>
  </Routes></main></div>;
 }

@@ -1496,7 +1496,7 @@ if (typeof module === "object") {
     {
       console.log(config)
       var jar = zip.directory;
-      mffile = jar['META-INF/MANIFEST.MF'];
+      mffile = jar?.['META-INF/MANIFEST.MF'];
       
       mfdata=''
       switch(mffile.compression_method) {
