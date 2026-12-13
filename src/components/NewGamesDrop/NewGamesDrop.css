@@ -1,7 +1,7 @@
 .newdrop-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 9997;
+  z-index: 99999;
   background: rgba(5, 5, 5, 0.88);
   backdrop-filter: blur(8px);
   display: flex;
