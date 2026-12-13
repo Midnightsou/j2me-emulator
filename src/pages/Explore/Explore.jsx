@@ -7,7 +7,7 @@ export default function Explore({localGames=[],onToggleFavourite}){
  const [searchParams,setSearchParams]=useSearchParams();
  const [query,setQuery]=useState('');
  const [selectedGenre,setSelectedGenre]=useState(searchParams.get('genre')||'All');
- const allGames=useMemo(()=>[...localGames,...CATALOGUE_GAMES],[localGames]);
+ const allGames=useMemo(()=>Array.from(new Map([...CATALOGUE_GAMES, ...localGames].filter(Boolean).map((g) => [g.id, g])).values()),[localGames]);
  const handleGenreChange=genre=>{setSelectedGenre(genre);genre==='All'?setSearchParams({}):setSearchParams({genre})};
  const filtered=useMemo(()=>allGames.filter(game=>{
    const matchesGenre=selectedGenre==='All'||game.genre===selectedGenre;

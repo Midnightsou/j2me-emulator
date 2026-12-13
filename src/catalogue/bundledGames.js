@@ -1,3 +1,5 @@
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
+const JAR_BASE = SUPABASE_URL ? `${SUPABASE_URL}/storage/v1/object/public/j2me-jars` : '/games';
 export const BUNDLED_GAMES = [
   {
     "id": "bundled-airfigther-lcj3lnr7",
@@ -17,7 +19,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/airfigther_lcj3lnr7.jar",
+      "jarUrl": `${JAR_BASE}/airfigther_lcj3lnr7.jar`,
       "fileName": "airfigther_lcj3lnr7.jar",
       "sizeBytes": 985267,
       "sizeLabel": "962 KB",
@@ -26,7 +28,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/airfigther_lcj3lnr7.jar",
+    "jarUrl": `${JAR_BASE}/airfigther_lcj3lnr7.jar`,
     "fileName": "airfigther_lcj3lnr7.jar",
     "sha256": "8039178ee8d69aecb1fe75ed2df1f4a5eaaeafbffc97f663cff8a38b2a687835",
     "isBundled": true
@@ -49,7 +51,7 @@ export const BUNDLED_GAMES = [
     "genre": "Racing",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/asphalt_6_adrenaline_128677.jar",
+      "jarUrl": `${JAR_BASE}/asphalt_6_adrenaline_128677.jar`,
       "fileName": "asphalt_6_adrenaline_128677.jar",
       "sizeBytes": 324513,
       "sizeLabel": "317 KB",
@@ -58,7 +60,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "racing-pad",
-    "jarUrl": "/games/asphalt_6_adrenaline_128677.jar",
+    "jarUrl": `${JAR_BASE}/asphalt_6_adrenaline_128677.jar`,
     "fileName": "asphalt_6_adrenaline_128677.jar",
     "sha256": "3512f23e9a56aadef58fd09df160c51e59f9078a386dc38375fe6f67748a26e5",
     "isBundled": true
@@ -81,7 +83,7 @@ export const BUNDLED_GAMES = [
     "genre": "Action / Adventure",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/assassins_creed_br_242013.jar",
+      "jarUrl": `${JAR_BASE}/assassins_creed_br_242013.jar`,
       "fileName": "assassins_creed_br_242013.jar",
       "sizeBytes": 381296,
       "sizeLabel": "372 KB",
@@ -90,7 +92,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "action-8way",
-    "jarUrl": "/games/assassins_creed_br_242013.jar",
+    "jarUrl": `${JAR_BASE}/assassins_creed_br_242013.jar`,
     "fileName": "assassins_creed_br_242013.jar",
     "sha256": "a10b6c2c3c24f8d66a4031bfb21d2be92b3dfda31cb5324b80c49355e15a7dcc",
     "isBundled": true
@@ -113,7 +115,7 @@ export const BUNDLED_GAMES = [
     "genre": "Action / Adventure",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/assassins_creed_rev_241347.jar",
+      "jarUrl": `${JAR_BASE}/assassins_creed_rev_241347.jar`,
       "fileName": "assassins_creed_rev_241347.jar",
       "sizeBytes": 405395,
       "sizeLabel": "396 KB",
@@ -122,7 +124,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "action-8way",
-    "jarUrl": "/games/assassins_creed_rev_241347.jar",
+    "jarUrl": `${JAR_BASE}/assassins_creed_rev_241347.jar`,
     "fileName": "assassins_creed_rev_241347.jar",
     "sha256": "9eb0584ad37c10b03e32fc7a9d1fcbf120b937214ec5e1b61e4b3ec66a525cfe",
     "isBundled": true
@@ -145,7 +147,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/avatarthel_ihu6y6vp.jar",
+      "jarUrl": `${JAR_BASE}/avatarthel_ihu6y6vp.jar`,
       "fileName": "avatarthel_ihu6y6vp.jar",
       "sizeBytes": 699235,
       "sizeLabel": "683 KB",
@@ -154,7 +156,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/avatarthel_ihu6y6vp.jar",
+    "jarUrl": `${JAR_BASE}/avatarthel_ihu6y6vp.jar`,
     "fileName": "avatarthel_ihu6y6vp.jar",
     "sha256": "ba49f200066f413210458bc69178e0ba1d61e05604e9bcd58e71caef076a8880",
     "isBundled": true
@@ -177,7 +179,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/avatarthel_wbffkuq3.jar",
+      "jarUrl": `${JAR_BASE}/avatarthel_wbffkuq3.jar`,
       "fileName": "avatarthel_wbffkuq3.jar",
       "sizeBytes": 408974,
       "sizeLabel": "399 KB",
@@ -186,7 +188,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/avatarthel_wbffkuq3.jar",
+    "jarUrl": `${JAR_BASE}/avatarthel_wbffkuq3.jar`,
     "fileName": "avatarthel_wbffkuq3.jar",
     "sha256": "f3a312b92a144c43a4fc761f48ddb9e14e8b4defda0f53024a36a2de000def28",
     "isBundled": true
@@ -209,7 +211,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/batman-the_i2k066Sy.jar",
+      "jarUrl": `${JAR_BASE}/batman-the_i2k066Sy.jar`,
       "fileName": "batman-the_i2k066Sy.jar",
       "sizeBytes": 449979,
       "sizeLabel": "439 KB",
@@ -218,7 +220,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/batman-the_i2k066Sy.jar",
+    "jarUrl": `${JAR_BASE}/batman-the_i2k066Sy.jar`,
     "fileName": "batman-the_i2k066Sy.jar",
     "sha256": "ab3243a24150ab8066b739962ca49bae25bb7b8a98a0e5a047c7f2b1e797eb81",
     "isBundled": true
@@ -241,7 +243,7 @@ export const BUNDLED_GAMES = [
     "genre": "Action / Adventure",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/ben_10_alien_force_245260.jar",
+      "jarUrl": `${JAR_BASE}/ben_10_alien_force_245260.jar`,
       "fileName": "ben_10_alien_force_245260.jar",
       "sizeBytes": 421118,
       "sizeLabel": "411 KB",
@@ -250,7 +252,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "action-8way",
-    "jarUrl": "/games/ben_10_alien_force_245260.jar",
+    "jarUrl": `${JAR_BASE}/ben_10_alien_force_245260.jar`,
     "fileName": "ben_10_alien_force_245260.jar",
     "sha256": "cd46e8f523b55fc364c8fd646c23068cc30e088c86021f6a8917244e71613763",
     "isBundled": true
@@ -273,7 +275,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/ben_10_omniverse_242966.jar",
+      "jarUrl": `${JAR_BASE}/ben_10_omniverse_242966.jar`,
       "fileName": "ben_10_omniverse_242966.jar",
       "sizeBytes": 337655,
       "sizeLabel": "330 KB",
@@ -282,7 +284,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/ben_10_omniverse_242966.jar",
+    "jarUrl": `${JAR_BASE}/ben_10_omniverse_242966.jar`,
     "fileName": "ben_10_omniverse_242966.jar",
     "sha256": "810e16cab89a43640b7372be1e7237b764d33d45e5b1f7ab05dae9f8c130fc85",
     "isBundled": true
@@ -305,7 +307,7 @@ export const BUNDLED_GAMES = [
     "genre": "Arcade / Puzzle",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/block_breaker_3_unli_243831.jar",
+      "jarUrl": `${JAR_BASE}/block_breaker_3_unli_243831.jar`,
       "fileName": "block_breaker_3_unli_243831.jar",
       "sizeBytes": 398160,
       "sizeLabel": "389 KB",
@@ -314,7 +316,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/block_breaker_3_unli_243831.jar",
+    "jarUrl": `${JAR_BASE}/block_breaker_3_unli_243831.jar`,
     "fileName": "block_breaker_3_unli_243831.jar",
     "sha256": "420ba2c525b0a977fe6a79c83bf496c90dc580d94fbcb48602c055e309e2cf7d",
     "isBundled": true
@@ -337,7 +339,7 @@ export const BUNDLED_GAMES = [
     "genre": "Arcade / Puzzle",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/bouncetale_9s1otkmz.jar",
+      "jarUrl": `${JAR_BASE}/bouncetale_9s1otkmz.jar`,
       "fileName": "bouncetale_9s1otkmz.jar",
       "sizeBytes": 377095,
       "sizeLabel": "368 KB",
@@ -346,7 +348,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/bouncetale_9s1otkmz.jar",
+    "jarUrl": `${JAR_BASE}/bouncetale_9s1otkmz.jar`,
     "fileName": "bouncetale_9s1otkmz.jar",
     "sha256": "1190d416a7d6e1a656ae16a6b37da2e17c97eeca327972d15dcf26f6bcede9a5",
     "isBundled": true
@@ -369,7 +371,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/brain_challenge_4_br_240x320_158895.jar",
+      "jarUrl": `${JAR_BASE}/brain_challenge_4_br_240x320_158895.jar`,
       "fileName": "brain_challenge_4_br_240x320_158895.jar",
       "sizeBytes": 1036991,
       "sizeLabel": "1013 KB",
@@ -378,7 +380,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/brain_challenge_4_br_240x320_158895.jar",
+    "jarUrl": `${JAR_BASE}/brain_challenge_4_br_240x320_158895.jar`,
     "fileName": "brain_challenge_4_br_240x320_158895.jar",
     "sha256": "9678ef7531f8102cf2b9aa81f86deae7ab480eb28e87e7038ac1608d7f816698",
     "isBundled": true
@@ -401,7 +403,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/cowboys_amp_aliens_261159.jar",
+      "jarUrl": `${JAR_BASE}/cowboys_amp_aliens_261159.jar`,
       "fileName": "cowboys_amp_aliens_261159.jar",
       "sizeBytes": 3525595,
       "sizeLabel": "3443 KB",
@@ -410,7 +412,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/cowboys_amp_aliens_261159.jar",
+    "jarUrl": `${JAR_BASE}/cowboys_amp_aliens_261159.jar`,
     "fileName": "cowboys_amp_aliens_261159.jar",
     "sha256": "0698eb439ac07ce64c2db5c3fdd6b373a1f28e5fcfa09120a1c0f9c64e69c107",
     "isBundled": true
@@ -433,7 +435,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/danger_dash_244767.jar",
+      "jarUrl": `${JAR_BASE}/danger_dash_244767.jar`,
       "fileName": "danger_dash_244767.jar",
       "sizeBytes": 793334,
       "sizeLabel": "775 KB",
@@ -442,7 +444,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/danger_dash_244767.jar",
+    "jarUrl": `${JAR_BASE}/danger_dash_244767.jar`,
     "fileName": "danger_dash_244767.jar",
     "sha256": "f5de7d084e1be4b2000c173177e0dfb98c651965d118d536cf3ade44e9ccd566",
     "isBundled": true
@@ -465,7 +467,7 @@ export const BUNDLED_GAMES = [
     "genre": "Action / Adventure",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/gangstar_crime_city_241337.jar",
+      "jarUrl": `${JAR_BASE}/gangstar_crime_city_241337.jar`,
       "fileName": "gangstar_crime_city_241337.jar",
       "sizeBytes": 317911,
       "sizeLabel": "310 KB",
@@ -474,7 +476,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "action-8way",
-    "jarUrl": "/games/gangstar_crime_city_241337.jar",
+    "jarUrl": `${JAR_BASE}/gangstar_crime_city_241337.jar`,
     "fileName": "gangstar_crime_city_241337.jar",
     "sha256": "a491ab2561dcb5eab6520dbc641250271aca73722b6b926cee2d9c42ca87deeb",
     "isBundled": true
@@ -497,7 +499,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/gi_joe_the_rise_o_240x320_173917.jar",
+      "jarUrl": `${JAR_BASE}/gi_joe_the_rise_o_240x320_173917.jar`,
       "fileName": "gi_joe_the_rise_o_240x320_173917.jar",
       "sizeBytes": 694595,
       "sizeLabel": "678 KB",
@@ -506,7 +508,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/gi_joe_the_rise_o_240x320_173917.jar",
+    "jarUrl": `${JAR_BASE}/gi_joe_the_rise_o_240x320_173917.jar`,
     "fileName": "gi_joe_the_rise_o_240x320_173917.jar",
     "sha256": "4d63ebdb024a41546df6e7317993803f9b08de25f3f63b7a613d106e5a4ef078",
     "isBundled": true
@@ -529,7 +531,7 @@ export const BUNDLED_GAMES = [
     "genre": "Strategy",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/god_of_war_betrayal_258309.jar",
+      "jarUrl": `${JAR_BASE}/god_of_war_betrayal_258309.jar`,
       "fileName": "god_of_war_betrayal_258309.jar",
       "sizeBytes": 427959,
       "sizeLabel": "418 KB",
@@ -538,7 +540,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/god_of_war_betrayal_258309.jar",
+    "jarUrl": `${JAR_BASE}/god_of_war_betrayal_258309.jar`,
     "fileName": "god_of_war_betrayal_258309.jar",
     "sha256": "776debdd025c4e56b2d423f33c6ac4a5b6f4f6b8feff0886e708e62d24f35e04",
     "isBundled": true
@@ -561,7 +563,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/high_school_hook_ups_240536.jar",
+      "jarUrl": `${JAR_BASE}/high_school_hook_ups_240536.jar`,
       "fileName": "high_school_hook_ups_240536.jar",
       "sizeBytes": 710449,
       "sizeLabel": "694 KB",
@@ -570,7 +572,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/high_school_hook_ups_240536.jar",
+    "jarUrl": `${JAR_BASE}/high_school_hook_ups_240536.jar`,
     "fileName": "high_school_hook_ups_240536.jar",
     "sha256": "64b9024c02d7cbe4103ff7a7bce0580ee2afdc62ddade5d69b2a5f7563f1f699",
     "isBundled": true
@@ -593,7 +595,7 @@ export const BUNDLED_GAMES = [
     "genre": "Action / Adventure",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/hitman-5_3f7mchbw.jar",
+      "jarUrl": `${JAR_BASE}/hitman-5_3f7mchbw.jar`,
       "fileName": "hitman-5_3f7mchbw.jar",
       "sizeBytes": 325609,
       "sizeLabel": "318 KB",
@@ -602,7 +604,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "action-8way",
-    "jarUrl": "/games/hitman-5_3f7mchbw.jar",
+    "jarUrl": `${JAR_BASE}/hitman-5_3f7mchbw.jar`,
     "fileName": "hitman-5_3f7mchbw.jar",
     "sha256": "7454b5481f01ea470835e686df78ea142853ddf963d9444822cfac93c31cdfbf",
     "isBundled": true
@@ -625,7 +627,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/immortals_243048.jar",
+      "jarUrl": `${JAR_BASE}/immortals_243048.jar`,
       "fileName": "immortals_243048.jar",
       "sizeBytes": 881406,
       "sizeLabel": "861 KB",
@@ -634,7 +636,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/immortals_243048.jar",
+    "jarUrl": `${JAR_BASE}/immortals_243048.jar`,
     "fileName": "immortals_243048.jar",
     "sha256": "ef663e62cbd6044ac2eda0dafeb703fa88a02d7255c70571f818e2bad7abeab3",
     "isBundled": true
@@ -657,7 +659,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/iron_man_3_244759.jar",
+      "jarUrl": `${JAR_BASE}/iron_man_3_244759.jar`,
       "fileName": "iron_man_3_244759.jar",
       "sizeBytes": 425668,
       "sizeLabel": "416 KB",
@@ -666,7 +668,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/iron_man_3_244759.jar",
+    "jarUrl": `${JAR_BASE}/iron_man_3_244759.jar`,
     "fileName": "iron_man_3_244759.jar",
     "sha256": "643bf0370ae850ea3361ec67800221aed680854d7119815ecf4820d830e9756c",
     "isBundled": true
@@ -689,7 +691,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/kungfupand_hwenyazm.jar",
+      "jarUrl": `${JAR_BASE}/kungfupand_hwenyazm.jar`,
       "fileName": "kungfupand_hwenyazm.jar",
       "sizeBytes": 516135,
       "sizeLabel": "504 KB",
@@ -698,7 +700,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/kungfupand_hwenyazm.jar",
+    "jarUrl": `${JAR_BASE}/kungfupand_hwenyazm.jar`,
     "fileName": "kungfupand_hwenyazm.jar",
     "sha256": "a74e234a41632286532478f9fe5a0223f60a65e71ff611d85e2e5da684f2dd0a",
     "isBundled": true
@@ -721,7 +723,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/men_in_black_3_242234.jar",
+      "jarUrl": `${JAR_BASE}/men_in_black_3_242234.jar`,
       "fileName": "men_in_black_3_242234.jar",
       "sizeBytes": 1007194,
       "sizeLabel": "984 KB",
@@ -730,7 +732,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/men_in_black_3_242234.jar",
+    "jarUrl": `${JAR_BASE}/men_in_black_3_242234.jar`,
     "fileName": "men_in_black_3_242234.jar",
     "sha256": "532c0b68dfae310c8f696fa9644c67d549987d6b2cf0172a4e1ee03095a6eadf",
     "isBundled": true
@@ -753,7 +755,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/might_and_magic_240x320_157930.jar",
+      "jarUrl": `${JAR_BASE}/might_and_magic_240x320_157930.jar`,
       "fileName": "might_and_magic_240x320_157930.jar",
       "sizeBytes": 610959,
       "sizeLabel": "597 KB",
@@ -762,7 +764,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/might_and_magic_240x320_157930.jar",
+    "jarUrl": `${JAR_BASE}/might_and_magic_240x320_157930.jar`,
     "fileName": "might_and_magic_240x320_157930.jar",
     "sha256": "390fd6afab5a5bffb5daef1e9116f7491300f890ccd2be37b139c6a848884db5",
     "isBundled": true
@@ -785,7 +787,7 @@ export const BUNDLED_GAMES = [
     "genre": "Action / Adventure",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/modern_combat_2_bla_242082.jar",
+      "jarUrl": `${JAR_BASE}/modern_combat_2_bla_242082.jar`,
       "fileName": "modern_combat_2_bla_242082.jar",
       "sizeBytes": 850015,
       "sizeLabel": "830 KB",
@@ -794,7 +796,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "action-8way",
-    "jarUrl": "/games/modern_combat_2_bla_242082.jar",
+    "jarUrl": `${JAR_BASE}/modern_combat_2_bla_242082.jar`,
     "fileName": "modern_combat_2_bla_242082.jar",
     "sha256": "fcf9e102f9f0144fffa168932e647d2038de9ccc1323621e583262930e42cdad",
     "isBundled": true
@@ -817,7 +819,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/nova_3_242266.jar",
+      "jarUrl": `${JAR_BASE}/nova_3_242266.jar`,
       "fileName": "nova_3_242266.jar",
       "sizeBytes": 371837,
       "sizeLabel": "363 KB",
@@ -826,7 +828,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/nova_3_242266.jar",
+    "jarUrl": `${JAR_BASE}/nova_3_242266.jar`,
     "fileName": "nova_3_242266.jar",
     "sha256": "bde2afe9e52102b5918e24cf083e086c8278c5580274ff5a286d14e906027296",
     "isBundled": true
@@ -849,7 +851,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/planet_51_on_the_ru_257170.jar",
+      "jarUrl": `${JAR_BASE}/planet_51_on_the_ru_257170.jar`,
       "fileName": "planet_51_on_the_ru_257170.jar",
       "sizeBytes": 560885,
       "sizeLabel": "548 KB",
@@ -858,7 +860,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/planet_51_on_the_ru_257170.jar",
+    "jarUrl": `${JAR_BASE}/planet_51_on_the_ru_257170.jar`,
     "fileName": "planet_51_on_the_ru_257170.jar",
     "sha256": "6c42a7ce81f9a8e70499fb92c4159815b3954d74e0184b2050b2cc20b4269624",
     "isBundled": true
@@ -881,7 +883,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/powerrange_vi1l7y2c.jar",
+      "jarUrl": `${JAR_BASE}/powerrange_vi1l7y2c.jar`,
       "fileName": "powerrange_vi1l7y2c.jar",
       "sizeBytes": 248303,
       "sizeLabel": "242 KB",
@@ -890,7 +892,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/powerrange_vi1l7y2c.jar",
+    "jarUrl": `${JAR_BASE}/powerrange_vi1l7y2c.jar`,
     "fileName": "powerrange_vi1l7y2c.jar",
     "sha256": "2b615823cb11c25499943ee4341050bbd0a87257235031764e4748e088d65d29",
     "isBundled": true
@@ -913,7 +915,7 @@ export const BUNDLED_GAMES = [
     "genre": "Action / Adventure",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/prince_of_persia_240x320_145054.jar",
+      "jarUrl": `${JAR_BASE}/prince_of_persia_240x320_145054.jar`,
       "fileName": "prince_of_persia_240x320_145054.jar",
       "sizeBytes": 397706,
       "sizeLabel": "388 KB",
@@ -922,7 +924,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "action-8way",
-    "jarUrl": "/games/prince_of_persia_240x320_145054.jar",
+    "jarUrl": `${JAR_BASE}/prince_of_persia_240x320_145054.jar`,
     "fileName": "prince_of_persia_240x320_145054.jar",
     "sha256": "88f1160d5214103140802a74b53904b939edbd744cf93544d1411a2649bd19b1",
     "isBundled": true
@@ -945,7 +947,7 @@ export const BUNDLED_GAMES = [
     "genre": "Action / Adventure",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/prince_of_persia_th_243759.jar",
+      "jarUrl": `${JAR_BASE}/prince_of_persia_th_243759.jar`,
       "fileName": "prince_of_persia_th_243759.jar",
       "sizeBytes": 312119,
       "sizeLabel": "305 KB",
@@ -954,7 +956,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "action-8way",
-    "jarUrl": "/games/prince_of_persia_th_243759.jar",
+    "jarUrl": `${JAR_BASE}/prince_of_persia_th_243759.jar`,
     "fileName": "prince_of_persia_th_243759.jar",
     "sha256": "0ecaf9ce7c716ab4331f96ecfa499f3a3a0b98e41d7439b8c3f379150e816da4",
     "isBundled": true
@@ -977,7 +979,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/real_football_2012_m_240x320_174187.jar",
+      "jarUrl": `${JAR_BASE}/real_football_2012_m_240x320_174187.jar`,
       "fileName": "real_football_2012_m_240x320_174187.jar",
       "sizeBytes": 827476,
       "sizeLabel": "808 KB",
@@ -986,7 +988,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/real_football_2012_m_240x320_174187.jar",
+    "jarUrl": `${JAR_BASE}/real_football_2012_m_240x320_174187.jar`,
     "fileName": "real_football_2012_m_240x320_174187.jar",
     "sha256": "9eba21a2b53548e2c9b97c4138632bbcb544dfad4e4280d7270d3b7eff9cc57f",
     "isBundled": true
@@ -1009,7 +1011,7 @@ export const BUNDLED_GAMES = [
     "genre": "Action / Adventure",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/spiderman3_h7uhoqsl.jar",
+      "jarUrl": `${JAR_BASE}/spiderman3_h7uhoqsl.jar`,
       "fileName": "spiderman3_h7uhoqsl.jar",
       "sizeBytes": 451619,
       "sizeLabel": "441 KB",
@@ -1018,7 +1020,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "action-8way",
-    "jarUrl": "/games/spiderman3_h7uhoqsl.jar",
+    "jarUrl": `${JAR_BASE}/spiderman3_h7uhoqsl.jar`,
     "fileName": "spiderman3_h7uhoqsl.jar",
     "sha256": "141fc67bd9bd33fbcf79c6df63ba4aecbddd107aa52afe173af1fc6811f065ca",
     "isBundled": true
@@ -1041,7 +1043,7 @@ export const BUNDLED_GAMES = [
     "genre": "Action / Adventure",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/supermanba_8a2kbkdo.jar",
+      "jarUrl": `${JAR_BASE}/supermanba_8a2kbkdo.jar`,
       "fileName": "supermanba_8a2kbkdo.jar",
       "sizeBytes": 493092,
       "sizeLabel": "482 KB",
@@ -1050,7 +1052,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "action-8way",
-    "jarUrl": "/games/supermanba_8a2kbkdo.jar",
+    "jarUrl": `${JAR_BASE}/supermanba_8a2kbkdo.jar`,
     "fileName": "supermanba_8a2kbkdo.jar",
     "sha256": "ecef9744d3cb7d7ddf75224f8dc82a6007485215108ba0223e318d6c1db2cce5",
     "isBundled": true
@@ -1073,7 +1075,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/tekkenmobi_oz4dq5um.jar",
+      "jarUrl": `${JAR_BASE}/tekkenmobi_oz4dq5um.jar`,
       "fileName": "tekkenmobi_oz4dq5um.jar",
       "sizeBytes": 820062,
       "sizeLabel": "801 KB",
@@ -1082,7 +1084,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/tekkenmobi_oz4dq5um.jar",
+    "jarUrl": `${JAR_BASE}/tekkenmobi_oz4dq5um.jar`,
     "fileName": "tekkenmobi_oz4dq5um.jar",
     "sha256": "5754c056b185c710e80379a0fb76e7c95d25a9752d1d3577777514aee5ea8596",
     "isBundled": true
@@ -1105,7 +1107,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/the_avengers_-_the_m_242224.jar",
+      "jarUrl": `${JAR_BASE}/the_avengers_-_the_m_242224.jar`,
       "fileName": "the_avengers_-_the_m_242224.jar",
       "sizeBytes": 352544,
       "sizeLabel": "344 KB",
@@ -1114,7 +1116,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/the_avengers_-_the_m_242224.jar",
+    "jarUrl": `${JAR_BASE}/the_avengers_-_the_m_242224.jar`,
     "fileName": "the_avengers_-_the_m_242224.jar",
     "sha256": "95a23ec343353061ea138c1598ad0633acd8d06565d85608f18ec333d2bb009f",
     "isBundled": true
@@ -1137,7 +1139,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/theadventu_wnhjct1k.jar",
+      "jarUrl": `${JAR_BASE}/theadventu_wnhjct1k.jar`,
       "fileName": "theadventu_wnhjct1k.jar",
       "sizeBytes": 982692,
       "sizeLabel": "960 KB",
@@ -1146,7 +1148,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/theadventu_wnhjct1k.jar",
+    "jarUrl": `${JAR_BASE}/theadventu_wnhjct1k.jar`,
     "fileName": "theadventu_wnhjct1k.jar",
     "sha256": "3fc6244e0437dd528c06f4e9e858adaa3a58e0f15f8acfb68a40fd037ba33861",
     "isBundled": true
@@ -1169,7 +1171,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/thor_the_dark_world_244768.jar",
+      "jarUrl": `${JAR_BASE}/thor_the_dark_world_244768.jar`,
       "fileName": "thor_the_dark_world_244768.jar",
       "sizeBytes": 1034322,
       "sizeLabel": "1010 KB",
@@ -1178,7 +1180,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/thor_the_dark_world_244768.jar",
+    "jarUrl": `${JAR_BASE}/thor_the_dark_world_244768.jar`,
     "fileName": "thor_the_dark_world_244768.jar",
     "sha256": "58fd623c6949d3c6844c7fb6700f90eea402195b613696b531d101bf1956adb7",
     "isBundled": true
@@ -1201,7 +1203,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/ultimate_mortal_komb_243925.jar",
+      "jarUrl": `${JAR_BASE}/ultimate_mortal_komb_243925.jar`,
       "fileName": "ultimate_mortal_komb_243925.jar",
       "sizeBytes": 541066,
       "sizeLabel": "528 KB",
@@ -1210,7 +1212,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/ultimate_mortal_komb_243925.jar",
+    "jarUrl": `${JAR_BASE}/ultimate_mortal_komb_243925.jar`,
     "fileName": "ultimate_mortal_komb_243925.jar",
     "sha256": "20ad2dcb9e2067c6443b04a21c61436c70d3481509be41e6967cc6607785a2d2",
     "isBundled": true
@@ -1233,7 +1235,7 @@ export const BUNDLED_GAMES = [
     "genre": "Classic Arcade",
     "compatibilityStatus": "Verified \u00b7 Offline Ready",
     "downloadInfo": {
-      "jarUrl": "/games/wwe_smackdown_vs_ra_240423.jar",
+      "jarUrl": `${JAR_BASE}/wwe_smackdown_vs_ra_240423.jar`,
       "fileName": "wwe_smackdown_vs_ra_240423.jar",
       "sizeBytes": 365754,
       "sizeLabel": "357 KB",
@@ -1242,7 +1244,7 @@ export const BUNDLED_GAMES = [
     },
     "deviceProfile": "Nokia S40v5 / S60v3 (240\u00d7320 QVGA)",
     "controlProfile": "standard-midp",
-    "jarUrl": "/games/wwe_smackdown_vs_ra_240423.jar",
+    "jarUrl": `${JAR_BASE}/wwe_smackdown_vs_ra_240423.jar`,
     "fileName": "wwe_smackdown_vs_ra_240423.jar",
     "sha256": "4822a9f798a636e2d4916846c4736714eb8b4f7ca5c0d286a5f0219705b12e88",
     "isBundled": true

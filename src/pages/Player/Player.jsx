@@ -8,7 +8,7 @@ import { resolveControlProfile } from '../../emulator/ControlProfiles.js';
 import { installJarForStandalone } from '../../emulator/StandaloneJarStorage.js';
 import { detectInitialDisplayConfig } from '../../emulator/DisplayManager.js';
 import { useGamepad } from '../../emulator/useGamepad.js';
-import { pullGameSaveFromCloud, pushGameSaveToCloud } from '../../storage/CloudSyncService.js';
+import { pushGameSaveToCloud } from '../../storage/CloudSyncService.js';
 import { isSupabaseConfigured } from '../../lib/supabase.js';
 
 import PhoneShell from '../../components/Phone/PhoneShell.jsx';
@@ -139,21 +139,11 @@ export default function Player({ localGames = [], settings, onRefreshGames }) {
           }
         }
 
-        if (!jarBuffer) {
-          throw new Error('Game package could not be loaded.');
-        }
+        if (!jarBuffer) throw new Error('Game binary is unavailable.');
 
-        // 2. Cap cloud save pull at 1.2s so slow mobile/cloud connections never delay boot
-        if (isSupabaseConfigured) {
-          const restored = await Promise.race([
-            pullGameSaveFromCloud(game.id).catch(() => false),
-            new Promise((resolve) => setTimeout(() => resolve(false), 1200)),
-          ]);
-          if (!cancelled && restored) {
-            setCloudSyncStatus('Cloud save restored');
-          }
-        }
-
+        // Launch immediately from the locally available JAR.
+        // Cloud save restoration is temporarily disabled while we correct
+        // the RMS backup implementation.
         const installed = await installJarForStandalone(game, jarBuffer);
         if (cancelled) return;
 
@@ -161,10 +151,15 @@ export default function Player({ localGames = [], settings, onRefreshGames }) {
           setDisplayConfig(installed.initialDisplay);
         }
         setIframeSrc(installed.url);
+    if (isSupabaseConfigured) {
+      void reconcileCloudSaveInBackground(game).then((res) => {
+        if (!cancelled && res?.status === 'restored-newer-cloud') {
+          setCloudSyncStatus('Newer cloud save synced');
+        }
+      });
+    }
 
-        void GameStorage.markPlayed(game.id)
-          .then(() => refreshGamesRef.current?.())
-          .catch(() => {});
+        void GameStorage.markPlayed(game.id).catch(() => {});
       } catch (error) {
         if (cancelled) return;
         setRuntimeStatus('error');

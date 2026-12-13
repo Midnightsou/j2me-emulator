@@ -1496,7 +1496,7 @@ if (typeof module === "object") {
     {
       console.log(config)
       var jar = zip.directory;
-      mffile = jar['META-INF/MANIFEST.MF'];
+      var mfKey = jar ? Object.keys(jar).find(function(k){ return k.toUpperCase() === 'META-INF/MANIFEST.MF'; }) : null; mffile = mfKey ? jar[mfKey] : null; if (!mffile) { jars.push([jarName, {directory:zip.directory, isBuiltIn:isBuiltIn}]); return; }
       
       mfdata=''
       switch(mffile.compression_method) {

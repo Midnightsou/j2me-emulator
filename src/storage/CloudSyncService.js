@@ -1,5 +1,21 @@
 import { supabase, isSupabaseConfigured, ensureCloudSession } from '../lib/supabase.js';
 
+const LOCAL_TS_PREFIX = 'j2me_rms_ts_';
+
+export function getLocalSaveTimestamp(gameId) {
+  try {
+    return Number(localStorage.getItem(`${LOCAL_TS_PREFIX}${gameId}`)) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function setLocalSaveTimestamp(gameId, ts = Date.now()) {
+  try {
+    localStorage.setItem(`${LOCAL_TS_PREFIX}${gameId}`, String(ts));
+  } catch {}
+}
+
 export async function fetchCloudCatalogue() {
   if (!isSupabaseConfigured || !supabase) return [];
 
@@ -8,10 +24,7 @@ export async function fetchCloudCatalogue() {
     .select('*')
     .order('created_at', { ascending: false });
 
-  if (error || !data) {
-    console.warn('Cloud catalogue fetch failed:', error?.message);
-    return [];
-  }
+  if (error || !data) return [];
 
   return data.map((row) => {
     const { data: urlData } = supabase.storage
@@ -30,7 +43,7 @@ export async function fetchCloudCatalogue() {
       nativeWidth: row.native_width || 240,
       nativeHeight: row.native_height || 320,
       genre: row.genre || 'Classic Arcade',
-      compatibilityStatus: row.compatibility_status || 'Verified · Cloud Ready',
+      compatibilityStatus: row.compatibility_status || 'Verified · Offline Ready',
       deviceProfile: row.device_profile || 'Nokia S40v5 / S60v3 (240×320 QVGA)',
       controlProfile: row.control_profile || 'playstation-midp',
       jarUrl: urlData?.publicUrl || '',
@@ -41,7 +54,6 @@ export async function fetchCloudCatalogue() {
   });
 }
 
-// Export all IndexedDB RMS key-value pairs created by j2me-web for a game
 async function exportLocalRmsSnapshot() {
   return new Promise((resolve) => {
     const req = indexedDB.open('asyncStorage');
@@ -81,7 +93,7 @@ async function exportLocalRmsSnapshot() {
 }
 
 async function importLocalRmsSnapshot(snapshot) {
-  if (!snapshot || typeof snapshot !== 'object') return;
+  if (!snapshot || typeof snapshot !== 'object') return false;
   return new Promise((resolve) => {
     const req = indexedDB.open('asyncStorage');
     req.onerror = () => resolve(false);
@@ -111,13 +123,16 @@ async function importLocalRmsSnapshot(snapshot) {
 
 export async function pushGameSaveToCloud(game) {
   if (!isSupabaseConfigured || !supabase || !game?.id) return { ok: false, reason: 'not-configured' };
-  const user = await ensureCloudSession();
-  if (!user) return { ok: false, reason: 'no-session' };
-
   const rmsPayload = await exportLocalRmsSnapshot();
   if (Object.keys(rmsPayload).length === 0) {
     return { ok: false, reason: 'empty-rms' };
   }
+
+  const nowIso = new Date().toISOString();
+  setLocalSaveTimestamp(game.id, Date.parse(nowIso));
+
+  const user = await ensureCloudSession();
+  if (!user) return { ok: false, reason: 'offline' };
 
   const { error } = await supabase.from('cloud_saves').upsert(
     {
@@ -125,7 +140,7 @@ export async function pushGameSaveToCloud(game) {
       game_id: game.id,
       game_title: game.title || game.id,
       rms_payload: rmsPayload,
-      updated_at: new Date().toISOString(),
+      updated_at: nowIso,
     },
     { onConflict: 'user_id,game_id' }
   );
@@ -133,20 +148,39 @@ export async function pushGameSaveToCloud(game) {
   return error ? { ok: false, reason: error.message } : { ok: true };
 }
 
-export async function pullGameSaveFromCloud(gameId) {
-  if (!isSupabaseConfigured || !supabase || !gameId) return false;
+// Conflict-safe sync: never overwrite a newer local save with an older cloud save
+export async function reconcileCloudSaveInBackground(game) {
+  if (!isSupabaseConfigured || !supabase || !game?.id) return { status: 'skipped' };
   const user = await ensureCloudSession();
-  if (!user) return false;
+  if (!user) return { status: 'offline' };
 
   const { data, error } = await supabase
     .from('cloud_saves')
-    .select('rms_payload')
+    .select('rms_payload, updated_at')
     .eq('user_id', user.id)
-    .eq('game_id', gameId)
+    .eq('game_id', game.id)
     .maybeSingle();
 
-  if (error || !data?.rms_payload) return false;
-  return importLocalRmsSnapshot(data.rms_payload);
+  if (error || !data?.rms_payload) {
+    return { status: 'no-cloud-save' };
+  }
+
+  const cloudTs = Date.parse(data.updated_at || 0) || 0;
+  const localTs = getLocalSaveTimestamp(game.id);
+
+  if (localTs > cloudTs) {
+    // Local progress is newer than cloud -> push local up instead of overwriting!
+    await pushGameSaveToCloud(game);
+    return { status: 'pushed-newer-local' };
+  }
+
+  if (cloudTs > localTs) {
+    const applied = await importLocalRmsSnapshot(data.rms_payload);
+    if (applied) setLocalSaveTimestamp(game.id, cloudTs);
+    return { status: applied ? 'restored-newer-cloud' : 'skipped' };
+  }
+
+  return { status: 'in-sync' };
 }
 
 export async function listUserCloudSaves() {
@@ -169,33 +203,9 @@ export async function deleteCloudSave(saveId) {
   return !error;
 }
 
-export async function backupUserJarToCloud(game, jarBuffer) {
-  if (!isSupabaseConfigured || !supabase || !game?.id || !jarBuffer) return { ok: false };
-  const user = await ensureCloudSession();
-  if (!user) return { ok: false, reason: 'auth-required' };
-
-  const storagePath = `${user.id}/${game.id}.jar`;
-  const { error: uploadErr } = await supabase.storage
-    .from('user-jars')
-    .upload(storagePath, jarBuffer, {
-      contentType: 'application/java-archive',
-      upsert: true,
-    });
-
-  if (uploadErr) return { ok: false, reason: uploadErr.message };
-
-  const { error: dbErr } = await supabase.from('user_jars').upsert({
-    id: game.id,
-    user_id: user.id,
-    title: game.title || game.id,
-    publisher: game.publisher || game.vendor || 'Custom J2ME',
-    resolution: game.resolution || '240x320',
-    storage_path: storagePath,
-    size_bytes: jarBuffer.byteLength,
-    sha256: game.sha256 || null,
-  });
-
-  return dbErr ? { ok: false, reason: dbErr.message } : { ok: true };
+export async function pullGameSaveFromCloud(gameId) {
+  const res = await reconcileCloudSaveInBackground({ id: gameId });
+  return res?.status === 'restored-newer-cloud';
 }
 
 export async function fetchUserCloudJars() {
