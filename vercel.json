@@ -15,6 +15,6 @@
     }
   ],
   "rewrites": [
-    { "source": "/((?!standalone-vm/|games/|promo/|sw\\.js|manifest\\.json|assets/).*)", "destination": "/index.html" }
+    { "source": "/((?!standalone-vm/|games/|promo/|sw\\.js|manifest\\.json|sitemap\\.xml|robots\\.txt|assets/).*)", "destination": "/index.html" }
   ]
 }
