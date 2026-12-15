@@ -16,6 +16,7 @@ import Settings from '../pages/Settings/Settings.jsx';
 import {GameStorage} from '../storage/GameStorage.js';
 import {DEFAULT_SETTINGS,SettingsStorage} from '../storage/SettingsStorage.js';
 import {scheduleStarterGamesSeed} from '../services/starterGamesSeeder.js';
+import { Analytics } from '@vercel/analytics/react';
 export default function App(){
   const [promoOpen, setPromoOpen] = useState(false);
   const [newDropOpen, setNewDropOpen] = useState(false);
@@ -35,7 +36,8 @@ export default function App(){
  useEffect(()=>{refreshGames();SettingsStorage.load().then(setSettings);scheduleStarterGamesSeed(refreshGames)},[refreshGames]);
  const handleToggleFavourite=async id=>{await GameStorage.toggleFavourite(id);await refreshGames()};
  const handleUpdateSettings=async partial=>setSettings(await SettingsStorage.save(partial));
- return <div className="app-shell"><EnjoymentPrompt />
+ return <div className="app-shell"><Analytics />
+      <EnjoymentPrompt />
       <NewGamesDrop forceOpen={newDropOpen} onClose={() => setNewDropOpen(false)} />
       <NostalgiaIntro forceOpen={promoOpen} onClose={() => setPromoOpen(false)} />
       <Navbar onWatchPromo={() => setPromoOpen(true)} onOpenNewGames={() => setNewDropOpen(true)}/><main className="main-content"><Routes>
